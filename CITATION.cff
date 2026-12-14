@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+type: dataset
+title: "Open hazard measurements"
+version: "1.0.0"
+license: CC-BY-4.0
+authors:
+  # Organization. Not a personal name.
+  - name: "PerilScore"
+message: "If you use this dataset, please cite it as below."
+abstract: >-
+  Physical hazard measurements on an H3 grid for earthquake, flood, wildfire,
+  hurricane wind, hail, and tornado, plus a list of U.S. fire stations. Upstream public-domain or CC0 status is
+  each provider's own statement, quoted in the source notices. PerilScore
+  releases the whole bundle under CC BY 4.0.
+keywords:
+  - hazard
+  - H3
+  - earthquake
+  - flood
+  - wildfire
+  - hurricane
+  - hail
+  - tornado
+repository-code: https://github.com/PerilScore/perilscore-open-hazard
+url: https://huggingface.co/datasets/PerilScore/open-hazard

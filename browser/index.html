@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open hazard cell lookup</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    body { font-family: sans-serif; margin: 1.5rem; max-width: 52rem; color: #1c1917; }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin-top: 0.6rem; }
+    input, select, button { font: inherit; margin-top: 0.2rem; }
+    #status { background: #fef3c7; padding: 0.8rem 1rem; }
+    #map { height: 22rem; margin-top: 1rem; background: #e7e5e4; }
+    table { border-collapse: collapse; margin-top: 1rem; width: 100%; }
+    td { border-top: 1px solid #d6d3d1; padding: 0.3rem 0.4rem; vertical-align: top; }
+    td:first-child { width: 40%; }
+  </style>
+</head>
+<body>
+  <h1>Open hazard measurements</h1>
+  <p id="status">Open hazard cell lookup. The map libraries have not loaded yet. If this sentence stays here, this page was opened as a file and the browser blocked the CDN modules. Serve this folder over http, or use tools/lookup.py.</p>
+  <noscript><p>JavaScript is off, so the map libraries cannot load. Use tools/lookup.py.</p></noscript>
+  <label>Latitude <input id="lat" type="number" step="any" value="25.7617"></label>
+  <label>Longitude <input id="lon" type="number" step="any" value="-80.1918"></label>
+  <label>Layer
+    <select id="layer">
+      <option value="h3_hurricane_open_v1_level7.parquet" data-res="7">Hurricane wind, resolution 7</option>
+      <option value="h3_hail_open_v1_level7.parquet" data-res="7">Hail, resolution 7</option>
+      <option value="h3_tornado_open_v1_level7.parquet" data-res="7">Tornado, resolution 7</option>
+      <option value="h3_earthquake_open_v1_level8.parquet" data-res="8">Earthquake, resolution 8</option>
+      <option value="h3_flood_open_v1_level8.parquet" data-res="8">Flood, resolution 8</option>
+      <option value="h3_wildfire_open_v1_level8.parquet" data-res="8">Wildfire fuel and slope, resolution 8</option>
+      <option value="us_fire_stations_open_v1.parquet" data-res="8">Fire stations, resolution 8</option>
+    </select>
+  </label>
+  <label>Local Parquet file (used instead of the dataset URL when chosen)
+    <input id="file" type="file" accept=".parquet,application/octet-stream">
+  </label>
+  <p><button id="go" type="button">Look up cell</button></p>
+  <div id="map"></div>
+  <table id="rows"></table>
+  <script>
+    var LAYER_BASE = "https://huggingface.co/datasets/PerilScore/open-hazard/resolve/main/layers/";
+    var LABELS = {
+      h3_index: "H3 cell index",
+      h3_int: "H3 cell as an integer",
+      lat: "Cell center latitude",
+      lon: "Cell center longitude",
+      resolution: "H3 resolution of this row",
+      state: "State name stored on this row",
+      state_abbrev: "State abbreviation",
+      parent_state_abbrev: "Parent land cell state abbreviation, the join key",
+      state_method: "How the state label was chosen",
+      census_cartographic_state: "Display state name from the Census cartographic boundary, not the join key",
+      source_vintage: "Source vintage sentence",
+      model_version: "Model version",
+      quantity_id: "What this layer measures",
+      wind_10yr_sustained_kt: "10-year sustained wind, knots",
+      wind_20yr_sustained_kt: "20-year sustained wind, knots",
+      wind_50yr_sustained_kt: "50-year sustained wind, knots",
+      wind_100yr_sustained_kt: "100-year sustained wind, knots",
+      wind_250yr_sustained_kt: "250-year sustained wind, knots",
+      wind_500yr_sustained_kt: "500-year sustained wind, knots",
+      n_storms_sampled: "Storms sampled for this cell",
+      wind_withheld_reason: "Why a sustained wind is null",
+      sfha_fraction: "Share of the cell inside a loaded special flood hazard area polygon",
+      sfha_reason: "Why the flood share is null",
+      blended_estimate_p_report_ge_1in: "Blended estimate of a hail report at or above 1 inch",
+      blended_estimate_p_report_ge_2in: "Blended estimate of a hail report at or above 2 inches",
+      hail_100yr_in: "Blended 100-year hail size, inches",
+      ef2_plus_paths_crossing_count: "Count of EF2+ centerlines that touch the cell",
+      ef2_plus_crossing_rate_per_yr: "Historical EF2+ centerline crossings per year",
+      centerline_touch_probability: "Chance a historical EF2+ centerline touches the cell",
+      years_per_historical_centerline_crossing: "Years per historical EF2+ centerline crossing",
+      ef2_plus_path_km: "Copied EF2+ centerline length inside the cell, kilometres",
+      pga_10pct_50yr_site_class_bc_g: "Peak ground acceleration, 10% in 50 years, site class BC, g",
+      pga_2pct_50yr_site_class_bc_g: "Peak ground acceleration, 2% in 50 years, site class BC, g",
+      sa_0p2s_10pct_50yr_site_class_bc_g: "0.2 s spectral acceleration, 10% in 50 years, site class BC, g",
+      sa_1p0s_10pct_50yr_site_class_bc_g: "1.0 s spectral acceleration, 10% in 50 years, site class BC, g",
+      sa_0p2s_2pct_50yr_site_class_bc_g: "0.2 s spectral acceleration, 2% in 50 years, site class BC, g",
+      sa_1p0s_2pct_50yr_site_class_bc_g: "1.0 s spectral acceleration, 2% in 50 years, site class BC, g",
+      vs30_slope_m_s: "Slope-based Vs30, metres per second",
+      site_class_from_vs30: "Site class derived from slope-based Vs30",
+      nshm_row: "Row of the shared source pixel",
+      nshm_col: "Column of the shared source pixel",
+      fuel_model_fbfm40: "LANDFIRE FBFM40 fuel-model code",
+      fuel_model_name: "Scott and Burgan short name for the fuel-model code",
+      slope_deg: "Slope in degrees",
+      slope_in_domain: "True when the slope value is finite",
+      name: "Fire station or headquarters name",
+      department: "Fire department name",
+      fdid: "USFA fire department identifier",
+      staffing: "Reported staffing",
+      site: "Site description",
+      city: "City",
+      zip: "ZIP code",
+      geocode: "Geocode precision: exact or approximate",
+      h3_index_res7: "Resolution-7 parent of the station cell"
+    };
+
+    function plain(name) {
+      if (LABELS[name]) return LABELS[name];
+      return String(name).replaceAll("_", " ");
+    }
+
+    function setStatus(text) {
+      document.getElementById("status").textContent = text;
+    }
+
+    var map;
+    var db;
+    var conn;
+    var h3ns;
+
+    function resolutionFor(filename) {
+      var match = /level(\d+)/.exec(filename || "");
+      if (match) return Number(match[1]);
+      var selected = document.getElementById("layer").selectedOptions[0];
+      return Number(selected.getAttribute("data-res"));
+    }
+
+    function drawCell(cell, latitude, longitude) {
+      var boundary = h3ns.cellToBoundary(cell);
+      if (map._lookupLayer) map.removeLayer(map._lookupLayer);
+      map._lookupLayer = L.polygon(boundary, { color: "#b45309", weight: 2 }).addTo(map);
+      map.fitBounds(boundary, { maxZoom: 12 });
+      if (!boundary.length) map.setView([latitude, longitude], 10);
+    }
+
+    function showRow(row) {
+      var table = document.getElementById("rows");
+      table.innerHTML = "";
+      Object.keys(row).forEach(function (key) {
+        var tr = document.createElement("tr");
+        var name = document.createElement("td");
+        var value = document.createElement("td");
+        name.textContent = plain(key);
+        value.textContent = row[key] === null || row[key] === undefined ? "null" : String(row[key]);
+        tr.appendChild(name);
+        tr.appendChild(value);
+        table.appendChild(tr);
+      });
+    }
+
+    async function lookup() {
+      var latitude = Number(document.getElementById("lat").value);
+      var longitude = Number(document.getElementById("lon").value);
+      var file = document.getElementById("file").files[0];
+      var filename = file ? file.name : document.getElementById("layer").value;
+      var resolution = resolutionFor(filename);
+      var cell = h3ns.latLngToCell(latitude, longitude, resolution);
+      setStatus("Cell " + cell + " at resolution " + resolution + ". Reading the layer.");
+      drawCell(cell, latitude, longitude);
+      var sqlName;
+      if (file) {
+        try { await db.dropFile("upload.parquet"); } catch (ignore) {}
+        await db.registerFileHandle("upload.parquet", file, duckdb.DuckDBDataProtocol.BROWSER_FILEREADER, true);
+        sqlName = "upload.parquet";
+      } else {
+        sqlName = LAYER_BASE + document.getElementById("layer").value;
+      }
+      if (!/^[0-9a-f]+$/.test(cell)) {
+        setStatus("The H3 library returned a cell id this page will not query: " + cell);
+        return;
+      }
+      var result = await conn.query(
+        "SELECT * FROM read_parquet('" + sqlName.replaceAll("'", "") + "') WHERE h3_index = '" + cell + "'"
+      );
+      var rows = result.toArray();
+      if (!rows.length) {
+        document.getElementById("rows").innerHTML = "";
+        setStatus("Cell " + cell + " is drawn. No row in this layer. A missing row was not measured.");
+        return;
+      }
+      var table = document.getElementById("rows");
+      table.innerHTML = "";
+      rows.forEach(function (item, index) {
+        if (rows.length > 1) {
+          var banner = document.createElement("tr");
+          var heading = document.createElement("td");
+          heading.colSpan = 2;
+          heading.textContent = "Row " + (index + 1) + " of " + rows.length;
+          banner.appendChild(heading);
+          table.appendChild(banner);
+        }
+        var row = item.toJSON();
+        Object.keys(row).forEach(function (key) {
+          var tr = document.createElement("tr");
+          var name = document.createElement("td");
+          var value = document.createElement("td");
+          name.textContent = plain(key);
+          value.textContent = row[key] === null || row[key] === undefined ? "null" : String(row[key]);
+          tr.appendChild(name);
+          tr.appendChild(value);
+          table.appendChild(tr);
+        });
+      });
+      setStatus(
+        "Cell " + cell + " at resolution " + resolution + ". " +
+        rows.length + (rows.length === 1 ? " row." : " rows.")
+      );
+    }
+
+    (async function boot() {
+      try {
+        h3ns = await import("https://cdn.jsdelivr.net/npm/h3-js@4.1.0/+esm");
+        var leaflet = await import("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm");
+        window.L = leaflet;
+        window.duckdb = await import("https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm");
+        var bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+        var worker = await duckdb.createWorker(bundle.mainWorker);
+        db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(), worker);
+        await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+        conn = await db.connect();
+        map = L.map("map").setView([25.7617, -80.1918], 8);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 18,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(map);
+        document.getElementById("go").addEventListener("click", function () {
+          lookup().catch(function (err) {
+            setStatus("Lookup failed: " + (err && err.message ? err.message : err));
+          });
+        });
+        setStatus("Ready. Choose a layer or a local Parquet file, then look up the cell.");
+      } catch (err) {
+        setStatus(
+          "The map libraries did not load (" + (err && err.message ? err.message : err) +
+          "). A file:// page cannot rely on these ES module imports. Serve this folder over http, or use tools/lookup.py."
+        );
+      }
+    })();
+  </script>
+</body>
+</html>

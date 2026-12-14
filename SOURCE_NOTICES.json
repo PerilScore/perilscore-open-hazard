@@ -1,0 +1,652 @@
+{
+  "edition": "v1.0.0",
+  "sources": [
+    {
+      "source_id": "census_cb_2021_county",
+      "source_name": "Census Bureau 2021 cartographic county boundary, 1:500,000",
+      "provider": "U.S. Census Bureau",
+      "perils": [
+        "earthquake",
+        "flood",
+        "wildfire"
+      ],
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip",
+      "download_url_or_method": "Census 2021 cartographic county file cb_2021_us_county_500k.zip from the Census cartographic boundary download. This notice hashes that file and does not download it.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "Census 2021 cartographic boundary, county, 1:500,000.",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "Census cartographic boundary terms were reviewed on 2026-12-14 at https://www.census.gov/programs-surveys/geography/technical-documentation/naming-convention/cartographic-boundary-file.html. The 2021 county file's ISO sidecar states: \"These products are free to use in a product or publication, however acknowledgement must be given to the U.S. Census Bureau as the source.\" That use constraint also says the file is for visual display at small scales and should not be used for area calculation, geocoding, or precise geographic relationships. It is not a public-domain or CC0 dedication, so redistribution_claim stays not_claimed.",
+      "geographic_coverage": "United States cartographic counties in the 2021 1:500,000 file, including members outside CONUS. Not a legal shoreline. Used only for the resolution-8 centroid state join.",
+      "raw_format": "Shapefile ZIP. The .prj names GEOGCS GCS_North_American_1983 (NAD83, degrees). Members: shp, shx, dbf, prj, cpg, and two ISO XML sidecars.",
+      "raw_path": "the Census 2021 cartographic county file cb_2021_us_county_500k.zip",
+      "processed_paths": [
+        "Needs verification"
+      ],
+      "expected_size_bytes": 11838247,
+      "actual_size_bytes": 11838247,
+      "file_count": 1,
+      "sha256": "0262e163a6b2effa8e73863912814d499f6bdd07a05726960e0f4135ca62df1e",
+      "record_count": "Needs verification",
+      "schema_summary": "County polygons for a point-in-polygon join of H3 centroids. A hit sets state_method census_cb_2021_centroid. A miss keeps the parent label as parent_res7_fallback. Rows are not dropped on a miss.",
+      "validation": {
+        "status": "sha256_recorded",
+        "commands": [
+          "sha256sum of the Census 2021 cartographic county file cb_2021_us_county_500k.zip"
+        ],
+        "row_count": "Needs verification",
+        "null_rate_summary": "Needs verification",
+        "coverage_summary": "Needs verification",
+        "known_warnings": [
+          "Feature count inside the shapefile was not read. record_count stays Needs verification."
+        ]
+      },
+      "downstream_features": [
+        "state",
+        "state_method"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_earthquake_open_v1_level8.parquet",
+        "layers/h3_flood_open_v1_level8.parquet",
+        "layers/h3_wildfire_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "Not a legal shoreline. Coastal centroids often miss the simplified polygon.",
+        "Used only for the centroid state join . It is not a hazard measurement.",
+        "Terms were reviewed. The use constraint requires acknowledgement and is not a public-domain or CC0 dedication, so redistribution_claim stays not_claimed."
+      ],
+      "last_reviewed_utc": "2026-12-14T00:00:00Z",
+      "citation": "U.S. Census Bureau, 2021 Cartographic Boundary File, county, 1:500,000, cb_2021_us_county_500k.zip, https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_500k.zip.",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "County labels on a hit come from the U.S. Census Bureau 2021 cartographic county boundary at 1:500,000 (the Census 2021 cartographic county file cb_2021_us_county_500k.zip). It is not a legal shoreline. The file's ISO use constraint states: \"These products are free to use in a product or publication, however acknowledgement must be given to the U.S. Census Bureau as the source.\" The terms page is https://www.census.gov/programs-surveys/geography/technical-documentation/naming-convention/cartographic-boundary-file.html. That statement is not a public-domain or CC0 dedication, so redistribution_claim stays not_claimed. Name the Census Bureau if you repeat the boundary source. The join does not drop a cell that misses a polygon.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "census_geocoder_addresses",
+      "perils": [
+        "fire_stations"
+      ],
+      "downloaded_at_utc": "2026-12-14T14:50:11Z",
+      "refresh_cadence": "Needs verification",
+      "last_reviewed_utc": "2026-12-14T16:30:00Z",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "sha256": "Needs verification",
+      "validation": "Needs verification",
+      "downstream_artifacts": [
+        "layers/us_fire_stations_open_v1.parquet",
+        "fire_stations/us_fire_stations_open_v1.geojson"
+      ],
+      "downstream_features": [
+        "lat",
+        "lon",
+        "h3_index",
+        "h3_int",
+        "h3_index_res7",
+        "geocode"
+      ],
+      "source_name": "U.S. Census Bureau Geocoder (batch and one-line address, plus state boundaries for checking)",
+      "provider": "U.S. Census Bureau",
+      "source_url": "https://geocoding.geo.census.gov/geocoder/",
+      "download_url_or_method": "Census Geocoder batch and one-line endpoints, address-range benchmarks Public_AR_Current and Public_AR_Census2020, retrieved 2026-12-14. No key. Points were also checked against the 2023 1:500,000 cartographic state boundary.",
+      "source_vintage": "Benchmarks Public_AR_Current and Public_AR_Census2020, retrieved 2026-12-14; cartographic boundary 2023",
+      "license_or_usage_notes": "The Census Bureau offers the geocoder free with no key (https://geocoding.geo.census.gov/geocoder/). No redistribution statement was recorded for geocoder output, so redistribution_claim stays not_claimed. Acknowledge the U.S. Census Bureau as the geocoder.",
+      "geographic_coverage": "United States and territories",
+      "raw_format": "API response",
+      "raw_path": "Needs verification",
+      "file_count": 0,
+      "record_count": "Needs verification",
+      "schema_summary": "Matched latitude and longitude and a match quality of exact or non-exact for each registry address.",
+      "known_limitations": [
+        "Address-range interpolation can place a point along the street rather than at the building.",
+        "A match is kept only when its state is the registry state and its city or ZIP agrees."
+      ],
+      "citation": "U.S. Census Bureau Geocoder, https://geocoding.geo.census.gov/geocoder/, retrieved 2026-12-14.",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "Most fire station coordinates were geocoded with the U.S. Census Bureau Geocoder (https://geocoding.geo.census.gov/geocoder/). Acknowledge the U.S. Census Bureau as the geocoder. Every point was also checked to fall inside the registry state using the Census 2023 cartographic state boundary at 1:500,000. No redistribution statement was recorded, so redistribution_claim stays not_claimed.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "fema_nfhl_s_fld_haz_ar",
+      "source_name": "FEMA National Flood Hazard Layer S_FLD_HAZ_AR",
+      "provider": "Federal Emergency Management Agency",
+      "perils": [
+        "flood"
+      ],
+      "source_url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+      "download_url_or_method": "ArcGIS REST objectId query on layer 28 (S_FLD_HAZ_AR), outSR 4326, maxAllowableOffset 0.001, via the NFHL state download; Florida via the Florida NFHL fetch with receipt",
+      "downloaded_at_utc": "2026-12-13T20:21:52Z",
+      "source_vintage": "NFHL MapServer layer 28 (S_FLD_HAZ_AR), outSR 4326, maxAllowableOffset 0.001 degrees. Florida GeoPackage fetched 2026-12-13 (receipt utc_end 2026-12-13T20:21:52Z), 594095 features, 116 skipped. The other state GeoPackages have no receipts.",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "Reviewed 2026-12-14. FEMA.gov Reuse and Copyright, https://www.fema.gov/about/website-information, states: \"Most material on FEMA.gov is free of copyright and may be copied and distributed without permission.\" The same page states: \"We sometimes use photos or graphics that we licensed or that are restricted.\" That page does not name the NFHL MapServer or S_FLD_HAZ_AR. The NFHL page https://www.fema.gov/flood-maps/national-flood-hazard-layer says the county or state GIS download \"can be used in most GIS applications to perform spatial analyses and for integration into custom maps and reports.\" It does not say a third party may republish the polygons. redistribution_claim stays not_claimed. These fractions are not a flood zone determination and must not be used to rate flood insurance or enforce the mandatory purchase requirement.",
+      "geographic_coverage": "State GeoPackages for S_FLD_HAZ_AR. This edition intersects CONUS land cells only. Alaska and Hawaii files are on disk and unused. Florida is the receipt-backed file.",
+      "raw_format": "GeoPackage Polygon, EPSG:4326, one file per state",
+      "raw_path": "the Florida NFHL GeoPackage",
+      "processed_paths": [
+        "layers/h3_flood_open_v1_level8.parquet"
+      ],
+      "expected_size_bytes": 246722560,
+      "actual_size_bytes": 246722560,
+      "file_count": 51,
+      "sha256": "89d0fff2507481d3be23d8c316ae59437d326dc55147e634b5166dda94b5c920",
+      "record_count": 594095,
+      "schema_summary": "S_FLD_HAZ_AR polygons. The builder loads SFHA_TF = T OR FLD_ZONE IN (AE, VE) and publishes sfha_fraction, the share of the H3 cell area, or null. 0 is not stored. sha256, actual_size_bytes, and record_count are the Florida receipt (feature_count), not a digest of the other 50 GeoPackages.",
+      "validation": {
+        "status": "download_receipt",
+        "commands": [
+          "the Florida NFHL fetch"
+        ],
+        "row_count": 594095,
+        "null_rate_summary": {},
+        "coverage_summary": {
+          "skipped_feature_count": 116,
+          "object_id_count": 594211,
+          "max_allowable_offset": "0.001"
+        },
+        "known_warnings": [
+          "116 object ids were skipped after the downloader's batch size fell to 25.",
+          "Receipt keys are max_allowable_offset, utc_start, and utc_end, not maxAllowableOffset and utc."
+        ]
+      },
+      "downstream_features": [
+        "sfha_fraction",
+        "sfha_reason"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_flood_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "Not a flood zone determination (not a SFHDF). Do not use these fractions to rate flood insurance or enforce the mandatory purchase requirement.",
+        "Unmapped communities are not low risk. 0 is not stored. A null share with sfha_reason is an empty intersection or a cell that was not checked, not a FEMA determination.",
+        "About 100 m server-side generalization (maxAllowableOffset 0.001 degrees). Polygon edges are approximate at H3 resolution 8.",
+        "Skipped features are uncounted for the 50 other GeoPackages (no receipts). Whether every non-Florida file came from the same objectId path is Needs verification.",
+        "Source rings are written as one Polygon. Holes and extra rings are not modeled separately.",
+        "Alaska and Hawaii GeoPackages are on disk and unused. EPSG:5070 is not stretched onto those states.",
+        "The public digest of the layer is the output Parquet. sha256 here is the Florida GeoPackage only."
+      ],
+      "last_reviewed_utc": "2026-12-14T00:00:00Z",
+      "citation": "Federal Emergency Management Agency, National Flood Hazard Layer, S_FLD_HAZ_AR (MapServer layer 28).",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "Flood fractions are derived from FEMA NFHL. They are not a flood zone determination and must not be used to rate flood insurance or enforce the mandatory purchase requirement. FEMA.gov says most material on that site \"may be copied and distributed without permission\" (https://www.fema.gov/about/website-information). The NFHL page says a county or state GIS download can be used in GIS applications and custom maps (https://www.fema.gov/flood-maps/national-flood-hazard-layer). Neither sentence names this S_FLD_HAZ_AR extract or grants a public-domain or CC0 dedication, so redistribution_claim stays not_claimed. sfha_fraction is a share of cell area or null. 0 is not stored."
+    },
+    {
+      "source_id": "landfire_lf2024_fbfm40",
+      "source_name": "LANDFIRE LF2024 FBFM40 CONUS",
+      "provider": "USGS/USDA LANDFIRE",
+      "perils": [
+        "wildfire"
+      ],
+      "source_url": "https://landfire.gov/version_download.php",
+      "download_url_or_method": "Local GeoTIFF already on disk. Not re-downloaded for this notice. Program download notes also name https://www.landfire.gov/data-downloads/CONUS_LF2024/LF2024_FBFM40_CONUS.zip.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "LF2024",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "Claim stays not_claimed. Reviewed 2026-12-14. USGS Open-File Report 2023-1045, https://doi.org/10.3133/ofr20231045, states: \"Although this information product, for the most part, is in the public domain, it also may contain copyrighted materials as noted in the text.\" That sentence is the report disclaimer, not a dedication of the LF2024 FBFM40 raster, and it says copyrighted materials may be present. USGS catalog entries for some LANDFIRE products carry license http://www.usa.gov/publicdomain/label/1.0/. No landfire.gov data-use page was found. 17 U.S.C. §105 is context only, not a substitute for a provider statement: \"Copyright protection under this title is not available for any work of the United States Government…\" https://www.law.cornell.edu/uscode/text/17/105",
+      "geographic_coverage": "CONUS",
+      "raw_format": "GeoTIFF EPSG:5070 30 m, nodata 32767, 156336 by 101538",
+      "raw_path": "the LANDFIRE LF2024 FBFM40 CONUS GeoTIFF",
+      "processed_paths": [
+        "Needs verification"
+      ],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": 1,
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "Single-band Scott and Burgan FBFM40 fuel-model code. Nodata 32767. The public digest is the wildfire layer Parquet, not a hash of this GeoTIFF.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "fuel_model_fbfm40"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_wildfire_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "The value is a Scott and Burgan fuel-model code, not a burn probability and not an FSim product.",
+        "LF2025 exists (E19) and is out of scope for v1.0.0; it is a v1.1 candidate.",
+        "sha256, actual_size_bytes, and record_count of the raw raster are Needs verification. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-14T00:00:00Z",
+      "citation": "LANDFIRE, LF2024 Fire Behavior Fuel Model 40 (FBFM40), CONUS, U.S. Geological Survey and U.S. Department of Agriculture, https://landfire.gov/version_download.php.",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "Attribute LANDFIRE LF2024 FBFM40 (USGS/USDA LANDFIRE) when you share fuel-model values from this bundle. USGS Open-File Report 2023-1045 states: \"Although this information product, for the most part, is in the public domain, it also may contain copyrighted materials as noted in the text.\" https://doi.org/10.3133/ofr20231045. That caveat is why redistribution_claim stays not_claimed. The column is a fuel-model code at the H3 centroid, not a burn probability. LF2025 is not in this edition.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "noaa_hurdat2_holland_derivative",
+      "source_name": "NOAA NHC HURDAT2, PerilScore Holland 1980 wind derivative",
+      "provider": "NOAA National Hurricane Center",
+      "perils": [
+        "hurricane"
+      ],
+      "source_url": "https://www.nhc.noaa.gov/data/hurdat/",
+      "download_url_or_method": "The Holland method notes record a tropycal live fetch of HURDAT2 (Atlantic best track, storms used for 1950-2024) into an unpinned cache. The exact file and its sha256 were not recorded. This notice does not download HURDAT2.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "HURDAT2 1950-2024 as used by the Holland method notes. Exact file unpinned.",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "NWS pages are \"in the public domain, unless specifically noted otherwise\". Do not claim them as your own, imply endorsement, or present altered data as official. The NWS name and logo are trademarks. https://www.weather.gov/disclaimer.  The quoted provider text was recorded by program research on 2026-12-13 and was not re-fetched for this notice. redistribution_claim covers the NOAA/NWS input only. The wind_*_sustained_kt columns are a PerilScore Holland 1980 derivative and are covered only by the bundle license, not by this claim. They are not an ASCE 7-22 3-second gust and are not official NWS values. 17 U.S.C. §105 is context only, not a substitute for a provider statement: \"Copyright protection under this title is not available for any work of the United States Government…\" https://www.law.cornell.edu/uscode/text/17/105",
+      "geographic_coverage": "v1.0.0 hurricane rows are the eight coastal states in the Holland return-period model run (TX, LA, MS, AL, FL, GA, SC, NC), not a national HURDAT2 grid.",
+      "raw_format": "HURDAT2 best-track text. Exact filename Needs verification.",
+      "raw_path": "Needs verification",
+      "processed_paths": [
+        "the Holland return-period model run"
+      ],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": "Needs verification",
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "Published columns include wind_10yr_sustained_kt, wind_20yr_sustained_kt, wind_50yr_sustained_kt, wind_100yr_sustained_kt, wind_250yr_sustained_kt, wind_500yr_sustained_kt, wind_withheld_reason, and n_storms_sampled. Sustained knots. Holland 1980 parametric reconstruction. Not recomputed for this edition.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "wind_10yr_sustained_kt",
+        "wind_20yr_sustained_kt",
+        "wind_50yr_sustained_kt",
+        "wind_100yr_sustained_kt",
+        "wind_250yr_sustained_kt",
+        "wind_500yr_sustained_kt",
+        "wind_withheld_reason",
+        "n_storms_sampled"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_hurricane_open_v1_level7.parquet"
+      ],
+      "known_limitations": [
+        "Exact HURDAT2 file and sha256 are Needs verification. tropycal fetched it live and the file was not pinned.",
+        "wind_*_sustained_kt is a PerilScore Holland 1980 derivative covered only by the bundle license. It is not an ASCE 7-22 3-second gust. Null winds with n_storms_sampled 0 mean no hurricane exposure was modelled. A value at the 200 knot model ceiling is withheld.",
+        "Do not present the altered wind columns as official NWS or NHC products.",
+        "sha256, actual_size_bytes, and record_count of the raw catalog stay Needs verification. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T00:00:00Z",
+      "citation": "National Hurricane Center, HURDAT2 Atlantic hurricane database, 1950-2024 as used in the Holland method notes, https://www.nhc.noaa.gov/data/hurdat/. Wind columns are a PerilScore Holland 1980 derivative.",
+      "redistribution_claim": "us_federal_public_domain",
+      "notice_text": "HURDAT2 is a NOAA National Hurricane Center input. NWS states that its pages are \"in the public domain, unless specifically noted otherwise\" (https://www.weather.gov/disclaimer). Do not claim NWS or NHC material as your own, imply endorsement, or present altered data as official. The NWS name and logo are trademarks. SPC and NWS informational products may be incomplete; that incompleteness sentence was recorded without its own URL and is not the basis of the redistribution claim. The wind_*_sustained_kt columns are a PerilScore Holland 1980 derivative, covered only by the bundle license. They are not an ASCE 7-22 3-second gust. The exact HURDAT2 file used by tropycal was not pinned.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "noaa_storm_events_spc_hail_derivative",
+      "source_name": "NOAA NCEI Storm Events and SPC hail climatology, PerilScore hail derivative",
+      "provider": "NOAA NCEI and NOAA NWS Storm Prediction Center",
+      "perils": [
+        "hail"
+      ],
+      "source_url": "https://www.ncei.noaa.gov/stormevents/",
+      "download_url_or_method": "Local files only. National StormEvents_details_YYYY.csv.gz for 1996 through 2024 (29 files, no missing year), plus the SPC/NSSL climatology grids newhail.nc, oldhail.nc, and sighail.nc (1986-2015). Not re-downloaded. Not MRMS.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "NCEI Storm Events details files 1996-2024 on disk, plus SPC hail climatology 1986-2015 (Brooks).",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "\"These data are in the public domain in the United States.\" Open Data Policy NCEI-PD-10-2-02. https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf. NWS pages are \"in the public domain, unless specifically noted otherwise\". Do not claim them as your own, imply endorsement, or present altered data as official. The NWS name and logo are trademarks. https://www.weather.gov/disclaimer.  The quoted provider text was recorded by program research on 2026-12-13 and was not re-fetched for this notice. redistribution_claim covers those NOAA inputs only. The SPC sentence that its information \"may be incomplete\" has no URL in program research and is not the claim basis. The hail columns are a PerilScore derivative and are covered only by the bundle license, not by this claim. 17 U.S.C. §105 is context only, not a substitute for a provider statement: \"Copyright protection under this title is not available for any work of the United States Government…\" https://www.law.cornell.edu/uscode/text/17/105",
+      "geographic_coverage": "Storm Events files on disk are national. The published v1.0.0 layer is the 49-state CONUS catalog rebuild: 1,466,386 resolution-7 land cells (48 states plus the District of Columbia). Footer sampling is catalog_rebuild and provisional is false. Alaska and Hawaii are not rows.",
+      "raw_format": "gzip CSV (Storm Events details) and NetCDF climatology grids.",
+      "raw_path": "NOAA Storm Events details gzip files, 1996-2024, and the SPC hail climatology NetCDF grids",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": 32,
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "Published columns are blended_estimate_p_report_ge_1in, blended_estimate_p_report_ge_2in, and hail_100yr_in. The probabilities are blended estimates, not observed annual rates. A null hail_100yr_in was withheld. Not an MRMS MESH sample.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "blended_estimate_p_report_ge_1in",
+        "blended_estimate_p_report_ge_2in",
+        "hail_100yr_in"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_hail_open_v1_level7.parquet"
+      ],
+      "known_limitations": [
+        "Not MRMS.",
+        "SPC says its information may be incomplete. That sentence has no URL in program research and is not the redistribution claim.",
+        "The published v1.0.0 layer is the 49-state CONUS catalog rebuild (1,466,386 rows). Footer sampling is catalog_rebuild and provisional is false.",
+        "The derivative columns are covered only by the bundle license.",
+        "sha256, actual_size_bytes, and record_count of the raw catalogs stay Needs verification. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T00:00:00Z",
+      "citation": "NOAA National Centers for Environmental Information, Storm Events Database, https://www.ncei.noaa.gov/stormevents/, details files 1996-2024, with NOAA Storm Prediction Center hail climatology 1986-2015. Hail columns are a PerilScore derivative, not MRMS.",
+      "redistribution_claim": "us_federal_public_domain",
+      "notice_text": "Storm Events details files are NOAA NCEI inputs. NCEI states: \"These data are in the public domain in the United States.\" (Open Data Policy NCEI-PD-10-2-02, https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf). The SPC climatology is an NWS input. NWS states that its pages are \"in the public domain, unless specifically noted otherwise\" (https://www.weather.gov/disclaimer). Do not claim the data as your own, imply endorsement, or present altered values as official. The NWS name and logo are trademarks. SPC says its information may be incomplete. That sentence was recorded without a URL and is not the basis of the redistribution claim. blended_estimate_p_report_ge_1in, blended_estimate_p_report_ge_2in, and hail_100yr_in are a PerilScore derivative covered only by the bundle license. The probabilities are blended estimates, not observed annual rates. A null hail_100yr_in was withheld, not a finding that hail cannot occur. They are not MRMS. This edition does not record the SPC node spacing. The published v1.0.0 layer is the 49-state CONUS catalog rebuild: 1,466,386 rows, footer sampling catalog_rebuild, provisional false.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "spc_tornado_catalog_derivative",
+      "source_name": "NOAA SPC tornado database, PerilScore EF2+ crossing derivative",
+      "provider": "NOAA NWS Storm Prediction Center",
+      "perils": [
+        "tornado"
+      ],
+      "source_url": "https://www.spc.noaa.gov/wcm/",
+      "download_url_or_method": "SPC WCM tornado catalog for 1950-2024. Not re-downloaded for this edition.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "SPC tornado catalog 1950-2024 (75 years).",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "NWS pages are \"in the public domain, unless specifically noted otherwise\". Do not claim them as your own, imply endorsement, or present altered data as official. The NWS name and logo are trademarks. https://www.weather.gov/disclaimer.  The quoted provider text was recorded by program research on 2026-12-13 and was not re-fetched for this notice. redistribution_claim covers the NOAA/NWS input only. SPC states that its information may be incomplete. That sentence has no URL in program research and is not the claim basis. The crossing counts are a PerilScore derivative and are covered only by the bundle license, not by this claim. 17 U.S.C. §105 is context only, not a substitute for a provider statement: \"Copyright protection under this title is not available for any work of the United States Government…\" https://www.law.cornell.edu/uscode/text/17/105",
+      "geographic_coverage": "Catalog file is national. Published rows are CONUS resolution-7 land cells (48 states plus DC). Alaska and Hawaii tracks are not rows.",
+      "raw_format": "CSV",
+      "raw_path": "the SPC tornado catalog for 1950-2024",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": 1,
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "ef2_plus_paths_crossing_count, ef2_plus_crossing_rate_per_yr, centerline_touch_probability, and years_per_historical_centerline_crossing. mag is F-scale through January 2007 and EF-scale after, treated as the same integer. mag -9 is excluded. ef2_plus_path_km is copied for the 20 path states and is null outside them. A null path length is not zero. centerline_touch_probability is not a building hit. The years column is not a design return period.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "ef2_plus_paths_crossing_count",
+        "ef2_plus_crossing_rate_per_yr",
+        "centerline_touch_probability",
+        "years_per_historical_centerline_crossing",
+        "ef2_plus_path_km"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_tornado_open_v1_level7.parquet"
+      ],
+      "known_limitations": [
+        "The older column ef2_plus_annual_prob counted paths of any rating. It is not published in this edition (D04/E15).",
+        "ef2_plus_path_km is null outside the 20 path states AL, AR, GA, IA, IL, IN, KS, KY, LA, MN, MO, MS, ND, NE, OH, OK, SD, TN, TX, WI. A null path length is not zero. A zero-crossing cell does not keep a positive copied length.",
+        "SPC says its information may be incomplete. That sentence has no URL in program research and is not the redistribution claim.",
+        "The crossing columns are a PerilScore derivative covered only by the bundle license.",
+        "sha256, actual_size_bytes, and record_count of the raw catalog stay Needs verification. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T00:00:00Z",
+      "citation": "NOAA Storm Prediction Center, tornado database 1950-2024, https://www.spc.noaa.gov/wcm/, the SPC tornado catalog for 1950-2024. Crossing counts are a PerilScore derivative.",
+      "redistribution_claim": "us_federal_public_domain",
+      "notice_text": "The tornado catalog is a NOAA Storm Prediction Center input. SPC is part of the National Weather Service. NWS states that its pages are \"in the public domain, unless specifically noted otherwise\" (https://www.weather.gov/disclaimer). Do not claim the catalog as your own, imply endorsement, or present altered counts as official. The NWS name and logo are trademarks. SPC says its information may be incomplete. That sentence was recorded without a URL and is not the basis of the redistribution claim. The published crossing counts are a PerilScore derivative covered only by the bundle license. centerline_touch_probability is the chance a historical centerline touches the cell, not a building hit. years_per_historical_centerline_crossing is not a design return period, and it is null when the count is 0. ef2_plus_path_km is null outside the 20 path states AL, AR, GA, IA, IL, IN, KS, KY, LA, MN, MO, MS, ND, NE, OH, OK, SD, TN, TX, WI, and a null path length is not zero.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "supplemental_geocoding",
+      "perils": [
+        "fire_stations"
+      ],
+      "downloaded_at_utc": "2026-12-14T14:50:11Z",
+      "refresh_cadence": "Needs verification",
+      "last_reviewed_utc": "2026-12-14T16:30:00Z",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "sha256": "Needs verification",
+      "validation": "Needs verification",
+      "downstream_artifacts": [
+        "layers/us_fire_stations_open_v1.parquet",
+        "fire_stations/us_fire_stations_open_v1.geojson"
+      ],
+      "downstream_features": [
+        "lat",
+        "lon",
+        "h3_index",
+        "h3_int",
+        "h3_index_res7",
+        "geocode"
+      ],
+      "source_name": "Supplemental commercial geocoding",
+      "provider": "Commercial geocoding service (not named)",
+      "source_url": "Needs verification",
+      "download_url_or_method": "Address lookups for registry addresses the federal geocoders could not place.",
+      "source_vintage": "2026-12-14",
+      "license_or_usage_notes": "Some coordinates in the fire stations layer were completed with a supplemental commercial geocoding service. PerilScore chose to publish the coordinates without a per-row source. Results were accepted only when they fell inside the registry state and were not city, ZIP, neighborhood or road-only centroids. No claim is made about that service's terms, so redistribution_claim stays not_claimed.",
+      "geographic_coverage": "United States",
+      "raw_format": "API response",
+      "raw_path": "Needs verification",
+      "file_count": 0,
+      "record_count": "Needs verification",
+      "schema_summary": "Latitude and longitude for a registry address.",
+      "known_limitations": [
+        "Rows from this source are not labeled in the published files. The geocode column says only exact or approximate."
+      ],
+      "citation": "Fire station coordinates include supplemental commercial geocoding.",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "Some fire station coordinates came from supplemental commercial geocoding. The published files do not say which rows. Each coordinate was accepted only if it fell inside the registry state and was not a city, ZIP, neighborhood or road-only centroid. The geocode column is exact or approximate. No redistribution claim is made for these coordinates beyond the bundle license.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "terrain_slope",
+      "source_name": "USGS 3DEP 1-arc-second DEM, PerilScore slope derivative",
+      "provider": "U.S. Geological Survey",
+      "perils": [
+        "wildfire"
+      ],
+      "source_url": "https://apps.nationalmap.gov/downloader/",
+      "download_url_or_method": "Local tiles already on disk at the USGS 3DEP 1-arc-second DEM tiles. 1,244 USGS_1_*.tif files and 1,244 per-tile manifest JSON files. Every manifest source_url host is prd-tnm.s3.amazonaws.com. Dataset name on the sampled manifests: National Elevation Dataset (NED) 1 arc-second. Latitude rows n24 through n51. Slope is computed from those tiles into the USGS 3DEP 1-arc-second slope mosaic. This notice does not re-download tiles.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "USGS 3DEP 1-arc-second tiles, source dates 2013-09-11 through 2026-06-10 .",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "\"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" \"When using information from USGS information products… we ask that proper credit be given.\" https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits.  The quoted provider text was recorded by program research on 2026-12-13 and was not re-fetched for this notice. redistribution_claim covers the USGS 3DEP input only. The slope raster is a PerilScore derivative and is covered only by the bundle license, not by this claim. An SRTM fallback from https://elevation-tiles-prod.s3.amazonaws.com/skadi is not this mode. Those tile-service terms were not reviewed and would stay not_claimed. 17 U.S.C. §105 is context only, not a substitute for a provider statement: \"Copyright protection under this title is not available for any work of the United States Government…\" https://www.law.cornell.edu/uscode/text/17/105",
+      "geographic_coverage": "CONUS 1-arc-second tiles, latitude rows n24 through n51. Slope VRT bounds about -126, 23, -65, 51 (EPSG:4269).",
+      "raw_format": "GeoTIFF DEM tiles, 1 arc-second, with a per-tile JSON manifest.",
+      "raw_path": "the USGS 3DEP 1-arc-second DEM tiles",
+      "processed_paths": [
+        "the USGS 3DEP 1-arc-second slope mosaic"
+      ],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": 1244,
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "Slope in degrees from np.gradient on the DEM with GRS80 row spacing (not a fixed 30 m pixel). Output nodata -9999. A pixel is empty when the DEM is nodata or an orthogonal neighbor is nodata. slope_in_domain is true only when slope_deg is finite.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "slope_deg",
+        "slope_in_domain"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_wildfire_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "Mode is USGS 3DEP, chosen for this edition. No tile used an SRTM fallback.",
+        "Null slope means the centroid is outside the mosaic or next to a DEM void. It does not mean flat ground.",
+        "The slope grid is a PerilScore derivative of the USGS DEM. The public-domain claim does not relicense that derivative.",
+        "sha256, actual_size_bytes, and record_count of the raw tiles stay Needs verification. Per-tile manifests hold tile sha256 values. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T00:00:00Z",
+      "citation": "U.S. Geological Survey, 3D Elevation Program (3DEP) 1-arc-second DEM, accessed via The National Map, https://apps.nationalmap.gov/downloader/. Slope in degrees computed by PerilScore.",
+      "redistribution_claim": "us_federal_public_domain",
+      "notice_text": "Give proper credit to the U.S. Geological Survey for the 3DEP 1-arc-second elevation input. USGS states: \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits. That statement is the provider's, not a warranty by PerilScore. slope_deg is a PerilScore derivative (latitude-correct pixel size) and is covered only by the bundle license. This edition does not use SRTM. SRTM tile-service terms were not reviewed.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "usfa_national_fire_department_registry",
+      "perils": [
+        "fire_stations"
+      ],
+      "downloaded_at_utc": "2026-12-14T14:50:11Z",
+      "refresh_cadence": "Needs verification",
+      "last_reviewed_utc": "2026-12-14T16:30:00Z",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "sha256": "Needs verification",
+      "validation": "Needs verification",
+      "downstream_artifacts": [
+        "layers/us_fire_stations_open_v1.parquet",
+        "fire_stations/us_fire_stations_open_v1.geojson"
+      ],
+      "downstream_features": [
+        "lat",
+        "lon",
+        "h3_index",
+        "h3_int",
+        "h3_index_res7",
+        "geocode"
+      ],
+      "source_name": "USFA National Fire Department Registry (departments and stations downloads)",
+      "provider": "U.S. Fire Administration, FEMA",
+      "source_url": "https://apps.usfa.fema.gov/registry/download",
+      "download_url_or_method": "HTTP GET of https://apps.usfa.fema.gov/registry/api/download/national and https://apps.usfa.fema.gov/registry/api/download/station on 2026-12-14. No login or key.",
+      "source_vintage": "Registry download of 2026-12-14",
+      "license_or_usage_notes": "No terms of use or reuse statement was found on the registry download page or about page (https://apps.usfa.fema.gov/registry/download, https://apps.usfa.fema.gov/registry/about), reviewed 2026-12-14. The registry is a U.S. Fire Administration (FEMA) dataset and is treated as a U.S. federal government work, but no provider statement was found, so redistribution_claim stays not_claimed. The registry is self-reported.",
+      "geographic_coverage": "United States, states and territories that report to the registry",
+      "raw_format": "CSV",
+      "raw_path": "usfa_departments.csv, usfa_stations.csv (downloaded 2026-12-14)",
+      "file_count": 2,
+      "record_count": "27117 department rows and 8092 station rows; 32646 addresses with a street number after dropping PO boxes and duplicates",
+      "schema_summary": "Department and station names, FDID, department type, and street addresses. Staffing is mapped from department type.",
+      "known_limitations": [
+        "Self-reported. Many departments list only a headquarters address.",
+        "FDID is assigned by each state and is unique only with the state.",
+        "Some station state fields are blank or wrong; the state used for a row is checked against its coordinates."
+      ],
+      "citation": "U.S. Fire Administration, National Fire Department Registry, https://apps.usfa.fema.gov/registry/, downloaded 2026-12-14.",
+      "redistribution_claim": "not_claimed",
+      "notice_text": "Fire station records come from the U.S. Fire Administration National Fire Department Registry (https://apps.usfa.fema.gov/registry/), downloaded 2026-12-14. The registry is self-reported and many departments list only a headquarters address. No terms of use were found on the download pages, so redistribution_claim stays not_claimed. Name the U.S. Fire Administration if you repeat the source. This layer does not state or imply USFA endorsement. A row is a geocoded registry address, not a verified station footprint.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "usgs_nsd_fire_stations",
+      "perils": [
+        "fire_stations"
+      ],
+      "downloaded_at_utc": "2026-12-14T14:50:11Z",
+      "refresh_cadence": "Needs verification",
+      "last_reviewed_utc": "2026-12-14T16:30:00Z",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "sha256": "Needs verification",
+      "validation": "Needs verification",
+      "downstream_artifacts": [
+        "layers/us_fire_stations_open_v1.parquet",
+        "fire_stations/us_fire_stations_open_v1.geojson"
+      ],
+      "downstream_features": [
+        "lat",
+        "lon",
+        "h3_index",
+        "h3_int",
+        "h3_index_res7",
+        "geocode"
+      ],
+      "source_name": "USGS National Structures Dataset, Fire Stations/EMS Stations (The National Map)",
+      "provider": "U.S. Geological Survey",
+      "source_url": "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer/16",
+      "download_url_or_method": "ArcGIS REST query of layer 16, all 52010 points, on 2026-12-14. No key.",
+      "source_vintage": "The National Map structures, data refreshed October 2026",
+      "license_or_usage_notes": "USGS states: \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits. The National Map structures dataset is USGS public-domain structures data (https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer). 3 of the 52010 points list another source originator; the rest list the U.S. Geological Survey.",
+      "geographic_coverage": "United States",
+      "raw_format": "GeoJSON via ArcGIS REST",
+      "raw_path": "Needs verification",
+      "file_count": 1,
+      "record_count": "52010 points",
+      "schema_summary": "Fire and EMS station name, address, city, state, ZIP and point location.",
+      "known_limitations": [
+        "Used only to place registry stations that the address geocoders could not, and to check first-pass points. A point is used only on a conservative name, city and street match.",
+        "Fire and EMS stations are mixed in one layer."
+      ],
+      "citation": "U.S. Geological Survey, National Structures Dataset (The National Map), Fire Stations/EMS Stations, data refreshed October 2026.",
+      "redistribution_claim": "us_federal_public_domain",
+      "notice_text": "Some fire station coordinates are mapped station points from the USGS National Structures Dataset (The National Map), data refreshed October 2026. USGS states: \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). That statement is the provider's, not a warranty by PerilScore. Give credit to the U.S. Geological Survey.",
+      "since_edition": "v1.0.0"
+    },
+    {
+      "source_id": "usgs_nshm_2023r2_conus",
+      "source_name": "USGS revised 2023 50-state NSHM, CONUS 2023.R2, site class BC (Vs30 760 m/s)",
+      "provider": "U.S. Geological Survey",
+      "perils": [
+        "earthquake"
+      ],
+      "source_url": "https://doi.org/10.5066/P14VGAV4",
+      "download_url_or_method": "The USGS ScienceBase CONUS 2023.R2 download for site class BC, gridded to GeoTIFF. The download fetched ScienceBase item 691dfb9ad4be02142cbce6d8 file conus_2023.R2-MPRS-scBC-vs760-0p05.zip from its publishedS3Uri. This notice does not re-download the zip.",
+      "downloaded_at_utc": "2026-12-13T17:32:28Z",
+      "source_vintage": "CONUS 2023.R2. ScienceBase 691dfb9ad4be02142cbce6d8. DOI 10.5066/P14VGAV4. Publication date on the item JSON 2026-08-10. Codes nshm-conus 6.1.3, nshmp-haz 2.6.18, nshmp-lib 1.7.14. Parent item 67f8202ad4be024f83a3a018.",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "\"This work is marked with CC0 1.0 Universal\" (https://www.sciencebase.gov/catalog/item/67f8202ad4be024f83a3a018).",
+      "geographic_coverage": "CONUS",
+      "raw_format": "ZIP of CSV uniform-hazard maps, gridded to GeoTIFF",
+      "raw_path": "the USGS ScienceBase CONUS 2023.R2 zip",
+      "processed_paths": [
+        "pga_10pct_50yr_vs760.tif",
+        "pga_2pct_50yr_vs760.tif",
+        "sa_0p2s_10pct_50yr_vs760.tif",
+        "sa_0p2s_2pct_50yr_vs760.tif",
+        "sa_1p0s_10pct_50yr_vs760.tif",
+        "sa_1p0s_2pct_50yr_vs760.tif"
+      ],
+      "expected_size_bytes": 1899946789,
+      "actual_size_bytes": 1899946789,
+      "file_count": 1,
+      "sha256": "51dfc2442e1c45401624129b34be34b2084f8e7b6e6ef5d69f301eac5573ce49",
+      "record_count": "Needs verification",
+      "schema_summary": "Zip member map.csv headers are lon, lat, 475.0, 975.0, 2475.0, canonicalized to 475 and 2475 before gridding. There is no 10000 column. Six GeoTIFFs, EPSG:4326, 1166 by 504, 0.05 degree, nodata -9999, site class BC (Vs30 760 m/s).",
+      "validation": {
+        "status": "reviewed",
+        "commands": [
+          "Confirm the ScienceBase CONUS 2023.R2 site-class BC zip",
+          "Confirm the six 0.05 degree GeoTIFFs"
+        ],
+        "row_count": 358466,
+        "null_rate_summary": {},
+        "coverage_summary": {
+          "finite_pixels": 358466,
+          "width": 1166,
+          "height": 504
+        },
+        "known_warnings": [
+          "Publication date on the item JSON is 2026-08-10. A second note records 2026-08-18."
+        ]
+      },
+      "downstream_features": [
+        "pga_10pct_50yr_g",
+        "pga_2pct_50yr_g",
+        "sa_0p2s_10pct_50yr_g",
+        "sa_1p0s_10pct_50yr_g",
+        "sa_0p2s_2pct_50yr_g",
+        "sa_1p0s_2pct_50yr_g",
+        "nshm_row",
+        "nshm_col"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_earthquake_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "Centroid sample of a 0.05 degree grid. Many resolution-8 cells share one source pixel.",
+        "Nodata is not filled. Three Dry Tortugas centroids on the old 0.2 degree grid have no 0.05 degree node.",
+        "Ground motion is not multiplied by the Vs30 column.",
+        "This is not a fault-distance model.",
+        "sha256 and actual_size_bytes are the source zip receipt, not a hash of the six GeoTIFFs. The public digest of the layer is the output Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T17:32:28Z",
+      "citation": "U.S. Geological Survey, revised 2023 50-state National Seismic Hazard Model, CONUS 2023.R2, DOI 10.5066/P14VGAV4.",
+      "redistribution_claim": "cc0"
+    },
+    {
+      "source_id": "usgs_vs30_global_slope",
+      "source_name": "USGS global slope-based Vs30",
+      "provider": "U.S. Geological Survey",
+      "perils": [
+        "earthquake"
+      ],
+      "source_url": "https://earthquake.usgs.gov/data/vs30/",
+      "download_url_or_method": "Local copy of the USGS global slope-based Vs30 grid, already on disk. This notice does not re-download it.",
+      "downloaded_at_utc": "Needs verification",
+      "source_vintage": "Needs verification",
+      "refresh_cadence": "Needs verification",
+      "license_or_usage_notes": "\"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).",
+      "geographic_coverage": "Global raster, sampled at CONUS resolution-8 centroids",
+      "raw_format": "GeoTIFF",
+      "raw_path": "the USGS global slope-based Vs30 grid",
+      "processed_paths": [],
+      "expected_size_bytes": "Needs verification",
+      "actual_size_bytes": "Needs verification",
+      "file_count": 1,
+      "sha256": "Needs verification",
+      "record_count": "Needs verification",
+      "schema_summary": "Slope-based Vs30 in m/s at about 30 arc-seconds. Site class A-E uses the NEHRP breaks 1500 / 760 / 360 / 180 m/s. This grid is not the NSHM pixel and is not a multiplier on the ground-motion columns.",
+      "validation": "Needs verification",
+      "downstream_features": [
+        "vs30_m_s",
+        "site_class_nehrp"
+      ],
+      "downstream_artifacts": [
+        "layers/h3_earthquake_open_v1_level8.parquet"
+      ],
+      "known_limitations": [
+        "Site class can change inside one 0.05 degree NSHM pixel because this grid is finer.",
+        "The raw sha256 was not computed for this notice. The public digest is the layer Parquet."
+      ],
+      "last_reviewed_utc": "2026-12-13T00:00:00Z",
+      "citation": "U.S. Geological Survey global slope-based Vs30, https://earthquake.usgs.gov/data/vs30/.",
+      "redistribution_claim": "us_federal_public_domain"
+    }
+  ]
+}
