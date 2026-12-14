@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.2 (2026-12-14)
+
+Data (flood only):
+- Re-fetched 109 FEMA NFHL county flood map files (`DFIRM_ID`) in 40 states that were incomplete or missing in the earlier state downloads: 759,044 features expected, 759,028 loaded, 0 skipped (16 came back with no geometry after server-side generalization). 19 of the 109 were missing entirely, including Teton ID, Hood River OR, and Garfield WA. 65 of the 109 have FIRM panels that became effective after May 2026, so most of the shortfall was FEMA map revisions, not failed downloads.
+- New null reason `unmapped: no FEMA digital flood map polygon in this area` (1,615,434 cells): the cell's county has no FEMA flood map polygon, or the cell is outside every polygon of its state's complete map. Unmapped is not low risk. The reason `not checked against a state flood map` is gone.
+- `sfha_fraction`: 23,281 cells went from null to a positive share, 1,416 went from positive to null, and 43,242 positive shares changed value (25,886 by more than 0.01). Largest null-to-positive gains: TX 6,018, NY 5,410, GA 2,352, ID 2,042, NE 1,839.
+- Of the 204,134 cells that were `not checked` in v1.0.1: 194,897 are now unmapped, 8,792 are `no special flood hazard area polygon in the loaded map`, and 445 have a positive share. 1,420,537 cells that read `no special flood hazard area polygon in the loaded map` are now unmapped.
+- Final flood reasons: positive 2,624,747; no special flood hazard area polygon in the loaded map 6,024,521; unmapped 1,615,434. Rows stay 10,264,702. Only `sfha_fraction`, `sfha_reason`, and `source_vintage` changed. The other six files are byte-identical to v1.0.1.
+
+Documentation: flood quantity sentence, data dictionary, coverage, manifest, and notices describe the two null reasons.
+
+File paths are unchanged. The v1.0.0 and v1.0.1 full packs stay available.
+
 ## v1.0.1 (2026-12-14)
 
 Data:

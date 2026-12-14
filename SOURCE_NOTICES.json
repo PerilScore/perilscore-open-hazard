@@ -1,5 +1,5 @@
 {
-  "edition": "v1.0.1",
+  "edition": "v1.0.2",
   "sources": [
     {
       "source_id": "census_cb_2021_county",
@@ -157,7 +157,7 @@
       ],
       "known_limitations": [
         "Not a flood zone determination (not a SFHDF). Do not use these fractions to rate flood insurance or enforce the mandatory purchase requirement.",
-        "Unmapped communities are not low risk. 0 is not stored. A null share with sfha_reason is an empty intersection or a cell that was not checked, not a FEMA determination.",
+        "Unmapped communities are not low risk. 0 is not stored. A null share with sfha_reason is an empty intersection or an area FEMA has not mapped digitally (sfha_reason unmapped), not a FEMA determination.",
         "About 100 m server-side generalization (maxAllowableOffset 0.001 degrees). Polygon edges are approximate at H3 resolution 8.",
         "Skipped features are uncounted for the 50 other GeoPackages (no receipts). Whether every non-Florida file came from the same objectId path is Needs verification.",
         "Source rings are written as one Polygon. Holes and extra rings are not modeled separately.",

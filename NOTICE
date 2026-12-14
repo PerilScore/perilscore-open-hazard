@@ -1,4 +1,4 @@
-Open hazard measurements, edition v1.0.1.
+Open hazard measurements, edition v1.0.2.
 
 This bundle does not relicense the upstream works. PerilScore releases the whole bundle under CC BY 4.0, including the Parquet layers, the data dictionary, the manifest, the coverage file, and the notices. The public-domain or CC0 status of an upstream input is that provider's own statement, quoted with its URL in SOURCE_NOTICES.json and in the per-source sections below. It is not a grant or a warranty by PerilScore. There is no warranty. These measurements are not a flood-zone determination.
 
@@ -6,7 +6,7 @@ redistribution_claim stays not_claimed for FEMA NFHL (S_FLD_HAZ_AR), LANDFIRE LF
 
 Cite the dataset as the PerilScore organization, using CITATION.cff. The author is the organization, not a person. No DOI is set. The license field is CC-BY-4.0. Nothing in this edition was pushed, tagged, or uploaded.
 
-The OpenFEMA endorsement sentence and the NHC surge sentence ("not for parcel-level assessment") belong to later editions. They are not part of this v1.0.1 notice.
+The OpenFEMA endorsement sentence and the NHC surge sentence ("not for parcel-level assessment") belong to later editions. They are not part of this v1.0.2 notice.
 
 Per-source attribution and disclaimers follow.
 

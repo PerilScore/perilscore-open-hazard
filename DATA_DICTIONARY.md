@@ -1,4 +1,4 @@
-<!-- open hazard dictionary --edition v1.0.1; do not edit -->
+<!-- open hazard dictionary --edition v1.0.2; do not edit -->
 
 # Open hazard pack v1
 
@@ -79,7 +79,7 @@ The six rasters, and no others:
 
 `vs30_slope_m_s` is a separate USGS global slope-based grid at about 30 arc-seconds (`the USGS global slope-based Vs30 grid`). It is not the NSHM pixel. The ground motion is not multiplied by `vs30_slope_m_s`. `site_class_from_vs30` is labeled from that Vs30 sample, so the class can change inside one NSHM pixel, and it is not the site class BC condition of the PGA columns.
 
-Area of the H3 polygon intersected with the union of loaded NFHL polygons, divided by the H3 polygon area, in EPSG:5070. The NFHL polygons were fetched with server-side generalization (maxAllowableOffset = 0.001 degrees, about 100 m), so polygon edges are approximate at this resolution. The number is a share of the cell area, not a FEMA flood zone determination. Null means the loaded map does not show a special flood hazard area polygon here, or the cell was not checked. 0 is not used. Absence of a row means the parent state had no usable GeoPackage, and is not a zero.
+Area of the H3 polygon intersected with the union of loaded NFHL polygons, divided by the H3 polygon area, in EPSG:5070. The NFHL polygons were fetched with server-side generalization (maxAllowableOffset = 0.001 degrees, about 100 m), so polygon edges are approximate at this resolution. The number is a share of the cell area, not a FEMA flood zone determination. Null means the loaded map does not show a special flood hazard area polygon here, or FEMA has no digital flood map polygon in the area; sfha_reason says which. 0 is not used. Absence of a row means the parent state had no usable GeoPackage, and is not a zero.
 
 quantity_id: `nfhl_hex_area_fraction_epsg5070`
 
@@ -87,7 +87,7 @@ H3 resolution: 8
 
 ## Flood, resolution 8
 
-`sfha_fraction` is the share of the cell area that intersects the loaded special flood hazard area polygons. Null means the loaded map shows no such polygon here, or the cell was not checked, and `sfha_reason` says which. 0 is not stored.
+`sfha_fraction` is the share of the cell area that intersects the loaded special flood hazard area polygons. Null means the loaded map shows no such polygon here, or FEMA has no digital flood map polygon in the area, and `sfha_reason` says which. 0 is not stored.
 
 Example row, Miami:
 
@@ -99,7 +99,7 @@ Area fractions from FEMA NFHL polygons, not a zone name stamped on the centroid.
 
 Join on `parent_state_abbrev`. That is the only join key. `census_cartographic_state` is the display name and is not the join key.
 
-The number is a share of the cell area, not a FEMA zone determination. Null means the loaded map does not show a special flood hazard area polygon here, or the cell was not checked. 0 is not used.
+The number is a share of the cell area, not a FEMA zone determination. Null means the loaded map does not show a special flood hazard area polygon here, or FEMA has no digital flood map polygon in the area. 0 is not used.
 
 | Column | Unit |
 |---|---|
@@ -109,11 +109,11 @@ The number is a share of the cell area, not a FEMA zone determination. Null mean
 
 `sfha_fraction` is the area of the H3 cell polygon intersected with the union of loaded special flood hazard area polygons, divided by the area of that cell polygon. Both areas are measured in EPSG:5070. Overlapping polygons are unioned before the ratio, so they are not counted twice. It is not a FEMA flood-zone determination.
 
-A cell is checked against its parent state flood map when its centroid falls inside that GeoPackage's total bounds plus 0.03 degrees. The loaded zone filter is `SFHA_TF = T OR FLD_ZONE IN (AE, VE)`. Polygons outside that filter are not loaded, so an empty intersection is not proof the cell was mapped and found to be outside the special flood hazard area. `FLOAT_SLACK` is 1e-4, the tolerance for a value outside `[0, 1]`. A positive share inside `(0, 1]` is stored as computed, including values within 1e-4 of 1. A share further outside `[0, 1]` fails the build. 0 is not stored.
+`sfha_reason` has two values. `no special flood hazard area polygon in the loaded map`: the cell's county has loaded NFHL polygons, and no special flood hazard area polygon meets the cell. `unmapped: no FEMA digital flood map polygon in this area`: the cell's Census 2021 cartographic county has no loaded NFHL polygon of any zone (AREA NOT INCLUDED does not count), or the cell lies outside the extent of its parent state's polygons. Unmapped means FEMA has no digital flood map there. It does not mean low flood risk. In v1.0.2 the counts are: positive share 2,624,747 cells, `no special flood hazard area polygon in the loaded map` 6,024,521, and `unmapped: no FEMA digital flood map polygon in this area` 1,615,434. The v1.0.0 and v1.0.1 reason `not checked against a state flood map` is no longer used. A cell is tested against its parent state flood map when its centroid falls inside that GeoPackage's total bounds plus 0.03 degrees. The loaded zone filter is `SFHA_TF = T OR FLD_ZONE IN (AE, VE)`. Polygons outside that filter are not loaded, so an empty intersection is not proof the cell was mapped and found to be outside the special flood hazard area. `FLOAT_SLACK` is 1e-4, the tolerance for a value outside `[0, 1]`. A positive share inside `(0, 1]` is stored as computed, including values within 1e-4 of 1. A share further outside `[0, 1]` fails the build. 0 is not stored.
 
-Florida is included only when `the Florida NFHL GeoPackage` exists and `nfhl_FL.gpkg.receipt.json` matches the file's byte size and sha256. Include mode publishes every parent-FL grid cell. A null fraction is not a stored zero. Omission mode publishes no parent-FL row. The clause `Florida is absent` is written on every flood row if and only if Florida was omitted. `COVERAGE.json` records `florida` as `included` or `omitted_no_nfhl_FL_gpkg` from the written Parquet. Miami and Tampa in the report are the containing-cell share, or an explicit omission sentence. Other states are used when a pre-existing `nfhl_<AB>.gpkg` is on disk. Those 50 other files have no receipts.
+Florida is included only when `the Florida NFHL GeoPackage` exists and `nfhl_FL.gpkg.receipt.json` matches the file's byte size and sha256. Include mode publishes every parent-FL grid cell. A null fraction is not a stored zero. Omission mode publishes no parent-FL row. The clause `Florida is absent` is written on every flood row if and only if Florida was omitted. `COVERAGE.json` records `florida` as `included` or `omitted_no_nfhl_FL_gpkg` from the written Parquet. Miami and Tampa in the report are the containing-cell share, or an explicit omission sentence. Other states use state GeoPackages fetched from the same service in May 2026. In v1.0.2, 109 county flood map files (`DFIRM_ID`) in 40 states that were short or missing in those files were re-fetched in full on 2026-12-14 and replaced in their state file, with a receipt per county giving the expected and fetched feature counts.
 
-Server-side generalization stays `maxAllowableOffset` 0.001 degrees, about 100 m. At resolution 8 that offset is material, so polygon edges are approximate. The same offset is what the downloader requests for every state; the pre-existing GeoPackages have no receipts, and whether each one was fetched on that objectId path is `Needs verification`. Skipped features are counted only on the Florida receipt. Source rings are stored as one Polygon, so holes are not separate rings. Alaska and Hawaii GeoPackages are on disk and are not on this CONUS grid. A null fraction is not a finding that the cell is low risk, and this share is not a flood-zone determination.
+Server-side generalization stays `maxAllowableOffset` 0.001 degrees, about 100 m. At resolution 8 that offset is material, so polygon edges are approximate. The same offset is what the downloader requests for every state; the May state files have no receipts. The Florida fetch and the v1.0.2 county re-fetch have receipts. The county re-fetch skipped 0 features; 16 of its 759,044 features came back with no geometry after the server-side generalization and are not loaded. Source rings are stored as one Polygon, so holes are not separate rings. Alaska and Hawaii GeoPackages are on disk and are not on this CONUS grid. A null fraction is not a finding that the cell is low risk, and this share is not a flood-zone determination.
 
 LANDFIRE LF2024 FBFM40 fuel-model code at the H3 resolution-8 centroid, plus slope in degrees at that centroid from a slope raster derived from the USGS 3DEP 1-arc-second DEM, using per-row geodesic pixel spacing. This is not a burn probability and not an FSim product. A slope_deg of 0 is flat ground. Null slope means the centroid is outside the 3DEP mosaic or next to a DEM void; it is not flat terrain.
 
@@ -258,7 +258,7 @@ Shared points: 467 points hold more than one row (951 rows). These are several d
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | text | Row id such as `fs00001`. Stable across v1.0.0 and v1.0.1. The numbers have gaps. It is not a registry id. |
+| `id` | text | Row id such as `fs00001`. Stable across v1.0.0, v1.0.1, and v1.0.2. The numbers have gaps. It is not a registry id. |
 | `name` | text | Station name from the registry. When the registry gives none, the department name. |
 | `department` | text | Fire department name from the registry. |
 | `fdid` | text | The state-assigned department id. The same id can exist in two states, so use it with `state`. An empty string, not null, on 173 rows. |

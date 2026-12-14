@@ -105,7 +105,7 @@
       "rows_short_of_flood_grid_note": "All 28 missing cells are Florida island cells west of Key West (Marquesas Keys and Dry Tortugas), for example 88441436b1fffff."
     },
     "flood": {
-      "absence_means": "Null means the loaded map does not show a special flood hazard area polygon here, or the cell was not checked. A missing row means the parent state had no usable GeoPackage. Absence is not a zero.",
+      "absence_means": "Null means the loaded map does not show a special flood hazard area polygon here (sfha_reason: no special flood hazard area polygon in the loaded map), or FEMA has no digital flood map polygon in the area (sfha_reason: unmapped: no FEMA digital flood map polygon in this area). Unmapped is not low risk. A missing row means the parent state had no usable GeoPackage. Absence is not a zero.",
       "alaska_hawaii_gpkg_on_disk_but_not_on_grid": true,
       "coverage_sentence": "CONUS land cells in the tested states, 48 states plus DC. Florida mode is stated in source_vintage and COVERAGE.json. Alaska and Hawaii GeoPackages on disk are unused.",
       "fl_skipped_feature_count": 116,
@@ -117,6 +117,7 @@
       "lon_max": -66.95866345703789,
       "lon_min": -124.73668835214416,
       "model_version": "open_v1_nfhl_hex_intersection",
+      "nfhl_county_refetch": "109 DFIRM_ID county files in 40 states re-fetched in full 2026-12-14: 759044 features expected, 759028 loaded, 0 skipped, 16 with no geometry after generalization.",
       "nfhl_server_generalization": "maxAllowableOffset=0.001 deg (about 100 m)",
       "null_parent_state_abbrev": 0,
       "parent_state_abbrev": [
@@ -171,10 +172,16 @@
         "WY"
       ],
       "row_count": 10264702,
+      "sfha_reason_counts": {
+        "positive_share": 2624747,
+        "no special flood hazard area polygon in the loaded map": 6024521,
+        "unmapped: no FEMA digital flood map polygon in this area": 1615434
+      },
       "state_method_counts": {
         "census_cb_2021_centroid": 10252104,
         "parent_res7_fallback": 12598
       },
+      "unmapped_rule": "Null and the cell's Census 2021 cartographic county has no loaded NFHL polygon of any zone (AREA NOT INCLUDED excluded), or null and the cell is outside the padded extent of its parent state's polygons.",
       "zero_means": "0 is not stored. The sealed cache cannot prove the cell was mapped and outside the special flood hazard area, because polygons that are not SFHA were not loaded."
     },
     "hail": {
