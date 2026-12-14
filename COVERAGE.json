@@ -100,7 +100,9 @@
       "state_method_counts": {
         "census_cb_2021_centroid": 10252093,
         "parent_res7_fallback": 12581
-      }
+      },
+      "rows_short_of_flood_grid": 28,
+      "rows_short_of_flood_grid_note": "All 28 missing cells are Florida island cells west of Key West (Marquesas Keys and Dry Tortugas), for example 88441436b1fffff."
     },
     "flood": {
       "absence_means": "Null means the loaded map does not show a special flood hazard area polygon here, or the cell was not checked. A missing row means the parent state had no usable GeoPackage. Absence is not a zero.",
@@ -293,7 +295,7 @@
       }
     },
     "hurricane": {
-      "coverage_sentence": "Eight coastal states in the Holland return-period model run: Alabama, Florida, Georgia, Louisiana, Mississippi, North Carolina, South Carolina, Texas. A wider footprint is a Holland rerun. Hawaii is a different basin and is not in this edition.",
+      "coverage_sentence": "Eight coastal states in the Holland return-period model run: Alabama, Florida, Georgia, Louisiana, Mississippi, North Carolina, South Carolina, Texas. A wider footprint is a Holland rerun. Hawaii is a different basin and is not in this edition. About 25% of these cells have null winds by design: 72,155 no hurricane exposure modelled (no storm on record reached tropical-storm wind in the model; not the same as safe), 1,269 return period winds not increasing, and 1,685 with a 200 knot ceiling withheld.",
       "h3_resolution": 7,
       "lat_max": 36.58548377588636,
       "lat_min": 24.524944227619933,
@@ -335,7 +337,13 @@
         "North Carolina",
         "South Carolina",
         "Texas"
-      ]
+      ],
+      "wind_withheld_reason_counts": {
+        "no hurricane exposure modelled": 72155,
+        "return period winds were not increasing": 1269,
+        "wind at the 200 knot model ceiling was withheld": 1685,
+        "published (null reason)": 221497
+      }
     },
     "tornado": {
       "coverage_sentence": "Every CONUS resolution-7 land cell, 48 states plus DC, on the CONUS resolution-7 land grid. Alaska and Hawaii are not rows. A cell with no crossing is stored as count 0, rate 0, and centerline_touch_probability 0, with years_per_historical_centerline_crossing null when the count is 0. That probability is a centerline touch, not a building hit, and the years column is not a design return period. ef2_plus_path_km is the copied centerline kilometres of EF2+ tracks inside the cell for the 20 path states AL, AR, GA, IA, IL, IN, KS, KY, LA, MN, MO, MS, ND, NE, OH, OK, SD, TN, TX, and WI. It stays null outside those states. It is also null when ef2_plus_paths_crossing_count is 0 and the copied length is positive, so a zero-crossing cell does not show a length copied from somewhere else. A null path length is not zero.",
@@ -455,7 +463,7 @@
       }
     },
     "wildfire": {
-      "coverage_sentence": "CONUS land cells where the LANDFIRE LF2024 FBFM40 sample is finite. slope_deg is null where the centroid is outside the USGS 3DEP 1-arc-second slope mosaic or next to a DEM void. slope_in_domain is true if and only if slope_deg is finite.",
+      "coverage_sentence": "CONUS land cells where the LANDFIRE LF2024 FBFM40 sample is finite. This edition has null slope_deg on 0 rows and slope_in_domain true on every row. A slope_deg of 0 is flat ground. A null slope would mean the centroid is outside the USGS 3DEP 1-arc-second slope mosaic or next to a DEM void. slope_in_domain is true if and only if slope_deg is finite.",
       "h3_resolution": 8,
       "lat_max": 49.372122459326,
       "lat_min": 24.517521265295652,
@@ -521,14 +529,14 @@
       }
     },
     "fire_stations": {
-      "coverage_sentence": "31893 registry addresses placed in the 50 states, the District of Columbia and Puerto Rico, including Alaska and Hawaii. 753 registry addresses could not be placed and are not rows. A department with no street address in the registry is not a row.",
+      "coverage_sentence": "31892 registry addresses placed in the 50 states, the District of Columbia and Puerto Rico, including Alaska and Hawaii. 753 registry addresses could not be placed and are not rows. A department with no street address in the registry is not a row.",
       "h3_resolution": 8,
       "lat_min": 18.020246,
       "lat_max": 66.898757,
       "lon_min": -176.642119,
       "lon_max": -65.894644,
       "model_version": "open_v1_usfa_registry_census_geocode",
-      "row_count": 31893,
+      "row_count": 31892,
       "null_state": 0,
       "null_state_abbrev": 0,
       "state_abbrev": [
@@ -586,10 +594,17 @@
         "WY"
       ],
       "geocode_counts": {
-        "exact": 26123,
+        "exact": 26122,
         "approximate": 5770
       },
-      "unplaced_registry_addresses": 753
+      "unplaced_registry_addresses": 753,
+      "thin_area_counts": {
+        "HI": 9,
+        "PR": 5,
+        "DC": 2
+      },
+      "blank_fdid_rows": 173,
+      "shared_point_groups": 467
     }
   },
   "state_boundary": "If the centroid join ran, a hit is the Census 2021 cartographic county in the Census 2021 cartographic county file cb_2021_us_county_500k.zip (1:500,000), not a legal shoreline. A miss keeps the parent label. Coastal centroids often miss the simplified polygon.",

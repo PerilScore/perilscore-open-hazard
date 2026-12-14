@@ -1,12 +1,12 @@
 # Open hazard measurements
 
-Edition v1.0.0. Physical hazard measurements on H3 cells for earthquake, flood, wildfire, hurricane wind, hail, and tornado. Not a score, not a rating, and not a loss estimate. A companion list of U.S. fire stations (USFA National Fire Department Registry, geocoded, with H3 cells) is also in the data bundle.
+Edition v1.0.1. Physical hazard measurements on H3 cells for earthquake, flood, wildfire, hurricane wind, hail, and tornado. Not a score, not a rating, and not a loss estimate. A companion list of U.S. fire stations (USFA National Fire Department Registry, geocoded, with H3 cells) is also in the data bundle.
 
 The Parquet layers are not in this repository.
 
 - Source repository: https://github.com/PerilScore/perilscore-open-hazard
 - Dataset: https://huggingface.co/datasets/PerilScore/open-hazard
-- Full pack: https://huggingface.co/datasets/PerilScore/open-hazard/resolve/main/open-hazard-v1.0.0.zip
+- Full pack: https://huggingface.co/datasets/PerilScore/open-hazard/resolve/main/open-hazard-v1.0.1.zip
 - Homepage: https://perilscore.com/data/
 
 ## Check a downloaded bundle
@@ -14,7 +14,7 @@ The Parquet layers are not in this repository.
 `tools/verify_bundle.py` checks a directory that already contains `RELEASE_MANIFEST.json`, `SHA256SUMS`, `layers/*.parquet`, and the `fire_stations/` folder. Point it at a downloaded copy of the data bundle. This text tree has no Parquet files, so the verifier is not pointed at this directory.
 
 ```bash
-python3 tools/verify_bundle.py /path/to/open-hazard-v1.0.0
+python3 tools/verify_bundle.py /path/to/open-hazard-v1.0.1
 ```
 
 ## Look up one cell

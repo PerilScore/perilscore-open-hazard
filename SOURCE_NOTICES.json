@@ -1,5 +1,5 @@
 {
-  "edition": "v1.0.0",
+  "edition": "v1.0.1",
   "sources": [
     {
       "source_id": "census_cb_2021_county",

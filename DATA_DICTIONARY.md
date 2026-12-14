@@ -1,4 +1,4 @@
-<!-- open hazard dictionary --edition v1.0.0; do not edit -->
+<!-- open hazard dictionary --edition v1.0.1; do not edit -->
 
 # Open hazard pack v1
 
@@ -26,7 +26,7 @@ H3 resolution: 8
 
 ## Earthquake, resolution 8
 
-Each `*_site_class_bc_g` number is ground motion in g for site class BC at the 0.05 degree pixel under the cell centroid. This file stores no null and no 0 on those six columns. A cell with no earthquake row had a 475-year PGA sample that was missing or not greater than 0, and that absence is not 0 g. 0 g is not stored.
+Each `*_site_class_bc_g` number is ground motion in g for site class BC at the 0.05 degree pixel under the cell centroid. This file stores no null and no 0 on those six columns. A cell with no earthquake row had a 475-year PGA sample that was missing or not greater than 0, and that absence is not 0 g. This edition has 10,264,674 earthquake rows, 28 fewer than the flood and wildfire grid. All 28 are Florida island cells west of Key West, in the Marquesas Keys and the Dry Tortugas, for example `88441436b1fffff`. 0 g is not stored.
 
 Example row, Los Angeles:
 
@@ -123,7 +123,7 @@ H3 resolution: 8
 
 ## Wildfire, resolution 8
 
-`fuel_model_fbfm40` is the fuel-model code at the centroid, not a burn probability, and 0 is not stored. `fuel_model_name` is null when that integer has no Scott and Burgan short name in this edition (119,715 rows). `slope_deg` of 0 is flat ground (123,889 rows). Null `slope_deg` would mean the centroid is outside the mosaic or on a void, and this file has no null slope.
+`fuel_model_fbfm40` is the fuel-model code at the centroid, not a burn probability, and 0 is not stored. `fuel_model_name` is the Scott and Burgan short name for the code. Codes 105, 106, 107, and 108 are the LANDFIRE FBFM40 grass models GR5, GR6, GR7, and GR8 (33,088, 34,660, 13,224, and 38,743 rows). v1.0.0 left those 119,715 names null. v1.0.1 fills them, so this file has no null `fuel_model_name`. `slope_deg` of 0 is flat ground (123,889 rows). Null `slope_deg` would mean the centroid is outside the mosaic or on a void, and this file has no null slope.
 
 Example row, Paradise, California:
 
@@ -143,7 +143,7 @@ Join on `parent_state_abbrev`. `census_cartographic_state` is the display name a
 | `slope_in_domain` | True if and only if `slope_deg` is finite |
 | `census_cartographic_state` | Display state name. Not the join key. |
 
-Slope is derived from USGS 3DEP 1-arc-second tiles with source dates from 2013-09-11 through 2026-06-10 (1,244 tiles; filename years 2013 through 2026). The mosaic is `the USGS 3DEP 1-arc-second slope mosaic` in EPSG:4269. Each slope pixel uses per-row geodesic spacing on GRS80, not a fixed 30 m pixel. Cell centroids are WGS84. The sampler reprojects those centroids to EPSG:4269 and reads the pixel there. A slope_deg of 0 is flat ground. Null slope is outside the mosaic or a void, not flat. Null `slope_deg` means the centroid is outside that mosaic or next to a DEM void. It is not flat terrain. `slope_in_domain` is false in that case and true when `slope_deg` is finite. `burn_probability` is not in this pack. No FSim raster is on disk.
+Slope is derived from USGS 3DEP 1-arc-second tiles with source dates from 2013-09-11 through 2026-06-10 (1,244 tiles; filename years 2013 through 2026). The mosaic is `the USGS 3DEP 1-arc-second slope mosaic` in EPSG:4269. Each slope pixel uses per-row geodesic spacing on GRS80, not a fixed 30 m pixel. Cell centroids are WGS84. The sampler reprojects those centroids to EPSG:4269 and reads the pixel there. A slope_deg of 0 is flat ground. This edition has no null `slope_deg`, and `slope_in_domain` is true on every row. A null slope would mean the centroid is outside that mosaic or next to a DEM void, not flat terrain, and `slope_in_domain` would be false. `burn_probability` is not in this pack. No FSim raster is on disk.
 
 Holland 1980 parametric sustained wind in knots, copied from the Holland return-period model run, after land friction 0.85, water friction 0.88, the storm-class Holland B table from 1.10 to 2.50, and translational asymmetry 0.65. This release did not refit those knobs. Not an ASCE 7-22 3-second gust. Known-storm residuals of about 19 to 50 kt are documented in the Holland method notes and are not re-validated here. The footprint is the eight coastal states in the Holland return-period model run.
 
@@ -154,6 +154,10 @@ H3 resolution: 7
 ## Hurricane, resolution 7
 
 The six `wind_*_sustained_kt` numbers are sustained wind in knots. Null means the wind was withheld, and `wind_withheld_reason` says which case: no hurricane exposure was modelled, the 200 knot model ceiling was withheld, or the return-period winds were not increasing. This file stores no 0 knot wind.
+
+Coverage: eight states only (AL, FL, GA, LA, MS, NC, SC, TX), 296,606 cells. Other states are not rows. About 25% of these cells have null winds by design, for the three reasons above: "no hurricane exposure modelled" (all six winds null, most of the nulls), "return period winds were not increasing" (all six null), and "wind at the 200 knot model ceiling was withheld" (the 500-year wind is null on all of them and a shorter return period on a few). Counts per reason are in COVERAGE.json. "No hurricane exposure modelled" means no storm on record reached tropical-storm wind (34 kt) at that cell in this model, mostly inland and west Texas. It does not mean the cell is safe from hurricanes.
+
+Few-storm cells: 24,109 cells have `n_storms_sampled` 1 and 25,194 have 2. Their return-period winds are fit from one or two storms, and every one of them has a 10-year wind under 34 kt. Short return-period winds under 34 kt in those cells are not meaningful. Dallas `8726cb912ffffff` (n = 1) is 4.8 kt at 10 years and a flat 35.2 kt at 100, 250, and 500 years. For most uses, filter on `n_storms_sampled` >= 3 (175,148 cells). The values are not changed.
 
 Example row, Miami:
 
@@ -174,7 +178,7 @@ Gust convention: these are Holland 1980 parametric sustained winds in knots afte
 
 The climate-delta placeholder and the surge proxy are not copied.
 
-Null sustained winds with `n_storms_sampled` 0 mean no hurricane exposure was modelled. A published 0 can occur only when a storm was sampled. Null with `wind_withheld_reason` "wind at the 200 knot model ceiling was withheld" means that return period was withheld. When the remaining winds are not non-decreasing, every sustained wind is null and `wind_withheld_reason` is "return period winds were not increasing".
+Null sustained winds with `n_storms_sampled` 0 mean no hurricane exposure was modelled. This file does not store a 0 knot wind at any sample count. Null with `wind_withheld_reason` "wind at the 200 knot model ceiling was withheld" means that return period was withheld. When the remaining winds are not non-decreasing, every sustained wind is null and `wind_withheld_reason` is "return period winds were not increasing".
 
 Annual probability of a hail report at or above 1 inch and at or above 2 inches, and a 100-year hail diameter in inches, on every CONUS resolution-7 land cell. Reports are NOAA Storm Events hail for 1996–2024 (29 years) and SPC hail reports for 2020–2024, deduplicated on local date, latitude and longitude to 0.01 degree, and size to 0.25 inch. Credibility is c = round(1 − exp(−n/20), 3) from the cell’s report count n. The first blend mixes the cell Poisson probability with a state prior using the unrounded credibility. The second blend mixes that result with 1 − exp(−SPC nearest-node daily rate) using the rounded c, on the 1 inch and 2 inch tiers only. A left-to-right monotonic pass then raises each tier to its right-hand neighbor and does not revisit, so the 1.5 inch state prior, which is not SPC-blended, can be copied into blended_estimate_p_report_ge_1in and can raise that 1-inch column above the SPC probability. blended_estimate_p_report_ge_1in and blended_estimate_p_report_ge_2in are blended estimates, not observed annual rates. A cell with no local reports is therefore not the SPC probability. hail_100yr_in is not the quantile of that probability. A null hail_100yr_in means the size was withheld, not that hail cannot occur. This edition does not record the SPC node spacing. Not an MRMS MESH sample and not a copy of the 17-state file. Alaska, Hawaii, Puerto Rico, and Virgin Islands reports are not rows.
 
@@ -184,6 +188,8 @@ H3 resolution: 7
 
 ## Hail, resolution 7
 
+Wording: the quantity sentence above starts with "Annual probability". It is kept word for word because it is stored in the Parquet footer. The two columns are a blended estimate of how likely a hail report at or above that size is in the cell, from local reports, a state prior, and the SPC climatology. They are not the annual probability that hail hits a location. Values run high in hail country (median 1-inch value 0.79), so rank cells by them rather than reading them as odds.
+
 `blended_estimate_p_report_ge_1in` and `blended_estimate_p_report_ge_2in` are blended estimates of a hail report at or above that size, not observed rates. This file stores no null on those two columns. A stored 0 is an estimate of zero; the 2-inch column has 32 such rows and the 1-inch column has none. Null `hail_100yr_in` means the diameter was withheld (163 rows), and 0 inches is not stored.
 
 Example row, Moore, Oklahoma:
@@ -192,12 +198,12 @@ Example row, Moore, Oklahoma:
 |---|---|---|---|
 | 8726c18dbffffff | 0.567192 | 0.26243 | 2.04 |
 
-`blended_estimate_p_report_ge_1in` and `blended_estimate_p_report_ge_2in` are blended estimates of a hail report at or above that size somewhere in the cell. They are not observed annual rates and not the chance a building is hit. The monotonic pass can copy the unblended 1.5 inch state prior into the 1-inch column and the 2.75 inch state prior into the 2-inch column. At n = 0 the local report weight is zero, so those columns are not a count of hail reports in the cell. `hail_100yr_in` is a blended diameter in inches. It is not the quantile of the 1-inch probability. A null `hail_100yr_in` means the size was withheld, including where the SPC size formula stored 0 because the 1-inch rate was under 0.001, and this edition has no measured 0-inch hail. Null does not mean hail cannot occur. This edition does not record the SPC node spacing: the climatology files are a 45 by 70 Lambert grid with a 25-mile description radius, and neither the code nor the file states a node spacing. Rows are every CONUS resolution-7 land cell in the 48 states plus the District of Columbia. Not an MRMS MESH sample.
+`blended_estimate_p_report_ge_1in` and `blended_estimate_p_report_ge_2in` are blended estimates of a hail report at or above that size somewhere in the cell. They are not observed annual rates and not the chance a building is hit. The monotonic pass can copy the unblended 1.5 inch state prior into the 1-inch column and the 2.75 inch state prior into the 2-inch column. At n = 0 the local report weight is zero, so those columns are not a count of hail reports in the cell. `hail_100yr_in` is a blended diameter in inches. It is not the quantile of the 1-inch probability. On 614 rows the 2-inch estimate is above 0.01 while the diameter is under 2 inches, for example Dallas `8726cb912ffffff` (1.41 in) and Wichita `8726e3c6cffffff` (1.42 in), so a sort by diameter and a sort by the 2-inch estimate do not agree. A null `hail_100yr_in` means the size was withheld, including where the SPC size formula stored 0 because the 1-inch rate was under 0.001, and this edition has no measured 0-inch hail. Null does not mean hail cannot occur. This edition does not record the SPC node spacing: the climatology files are a 45 by 70 Lambert grid with a 25-mile description radius, and neither the code nor the file states a node spacing. Rows are every CONUS resolution-7 land cell in the 48 states plus the District of Columbia. Not an MRMS MESH sample.
 
 | Column | Unit | Meaning |
 |---|---|---|
-| `blended_estimate_p_report_ge_1in` | probability | Blended estimate of a report ≥ 1.00 in. Not an observed rate. The 1.5 inch state prior can raise it. |
-| `blended_estimate_p_report_ge_2in` | probability | Blended estimate of a report ≥ 2.00 in. Not an observed rate. |
+| `blended_estimate_p_report_ge_1in` | blended estimate, 0 to 1 | Blended estimate of a report ≥ 1.00 in. Not an observed rate. The 1.5 inch state prior can raise it. |
+| `blended_estimate_p_report_ge_2in` | blended estimate, 0 to 1 | Blended estimate of a report ≥ 2.00 in. Not an observed rate. |
 | `hail_100yr_in` | inches | Blended 100-year diameter. Null means withheld, not that hail cannot occur. Not the quantile of the 1-inch probability. A stored 0 is not published. |
 | `state_abbrev` | abbreviation | Land-cell state. 48 states plus the District of Columbia. |
 
@@ -246,14 +252,16 @@ H3 resolution: 8
 
 This layer is a list of places, not a grid. Each row is one fire station or department headquarters and the resolution-8 H3 cell that contains its point. Several rows can share a cell. Unlike the six hazard layers, it also covers Alaska, Hawaii, and Puerto Rico.
 
-Rows are registry addresses that could be placed on the map. 753 registry addresses could not be placed, and a department with no street address is not listed, so a missing station is not evidence that none exists. Absent is not zero. There is no score, rating, ISO class, response time, or coverage area in this layer.
+Rows are registry addresses that could be placed on the map. 753 registry addresses could not be placed, and a department with no street address is not listed, so a missing station is not evidence that none exists. This edition has 31,892 rows. Hawaii has 9, Puerto Rico 5, and the District of Columbia 2, so those areas are thin. The 753 unplaced addresses are excluded. They are not rows with null coordinates.
+
+Shared points: 467 points hold more than one row (951 rows). These are several departments, or a headquarters and a station, listed at one address. That is an address match, not separate buildings, and the rows are kept. v1.0.1 removed one true duplicate, `fs31290`, which repeated `fs31289` (Fort Monmouth Fire & Emergency Services Station 2), and fixed five names that had stored UTF-8 punctuation as Latin-1 (`fs00457`, `fs13903`, `fs21233`, `fs23728`, `fs31247`). Absent is not zero. There is no score, rating, ISO class, response time, or coverage area in this layer.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `id` | text | Row id such as `fs00001`. Stable within this edition. The numbers have gaps. It is not a registry id. |
+| `id` | text | Row id such as `fs00001`. Stable across v1.0.0 and v1.0.1. The numbers have gaps. It is not a registry id. |
 | `name` | text | Station name from the registry. When the registry gives none, the department name. |
 | `department` | text | Fire department name from the registry. |
-| `fdid` | text | The state-assigned department id. The same id can exist in two states, so use it with `state`. |
+| `fdid` | text | The state-assigned department id. The same id can exist in two states, so use it with `state`. An empty string, not null, on 173 rows. |
 | `staffing` | text | `Career`, `Volunteer`, or `Combination`, from the department type. `Combination` covers mostly career and mostly volunteer. |
 | `site` | text | `station` for a listed station. `headquarters` for a department headquarters that no listed station shares an address with. |
 | `city` | text | City from the registry. |
