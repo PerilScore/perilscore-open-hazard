@@ -1,0 +1,265 @@
+{
+  "location_status": {
+    "located": 465085,
+    "missing_coordinates": 123794
+  },
+  "products": {
+    "high_wind:10": {
+      "annual_rows": 2304,
+      "cells": 1466386,
+      "cells_with_events": 2184,
+      "errors": [],
+      "max_days_ge_50kt": 2,
+      "max_days_ge_65kt": 1,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 65790,
+        "family_rows_baseline": 65808,
+        "usable_events_hitting_max_radius": 18,
+        "usable_located": 18
+      },
+      "status": "pass"
+    },
+    "high_wind:15": {
+      "annual_rows": 4979,
+      "cells": 1466386,
+      "cells_with_events": 4681,
+      "errors": [],
+      "max_days_ge_50kt": 3,
+      "max_days_ge_65kt": 1,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 65790,
+        "family_rows_baseline": 65808,
+        "usable_events_hitting_max_radius": 18,
+        "usable_located": 18
+      },
+      "status": "pass"
+    },
+    "high_wind:25": {
+      "annual_rows": 12982,
+      "cells": 1466386,
+      "cells_with_events": 11270,
+      "errors": [],
+      "max_days_ge_50kt": 3,
+      "max_days_ge_65kt": 1,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 65790,
+        "family_rows_baseline": 65808,
+        "usable_events_hitting_max_radius": 18,
+        "usable_located": 18
+      },
+      "status": "pass"
+    },
+    "high_wind:50": {
+      "annual_rows": 40892,
+      "cells": 1466386,
+      "cells_with_events": 31968,
+      "errors": [],
+      "max_days_ge_50kt": 3,
+      "max_days_ge_65kt": 1,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 65790,
+        "family_rows_baseline": 65808,
+        "usable_events_hitting_max_radius": 18,
+        "usable_located": 18
+      },
+      "status": "pass"
+    },
+    "marine_high_wind:25": {
+      "annual_rows": 114578,
+      "cells": 1466386,
+      "cells_with_events": 41589,
+      "errors": [],
+      "max_days_ge_50kt": 78,
+      "max_days_ge_65kt": 7,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 14,
+        "family_rows_baseline": 874,
+        "usable_events_hitting_max_radius": 815,
+        "usable_located": 860
+      },
+      "status": "pass"
+    },
+    "marine_strong_wind:25": {
+      "annual_rows": 48341,
+      "cells": 1466386,
+      "cells_with_events": 30870,
+      "errors": [],
+      "max_days_ge_50kt": 0,
+      "max_days_ge_65kt": 0,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 0,
+        "family_rows_baseline": 160,
+        "usable_events_hitting_max_radius": 150,
+        "usable_located": 160
+      },
+      "status": "pass"
+    },
+    "marine_thunderstorm_wind:25": {
+      "annual_rows": 1322060,
+      "cells": 1466386,
+      "cells_with_events": 111205,
+      "errors": [],
+      "max_days_ge_50kt": 108,
+      "max_days_ge_65kt": 18,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 787,
+        "family_rows_baseline": 36873,
+        "usable_events_hitting_max_radius": 34944,
+        "usable_located": 36086
+      },
+      "status": "pass"
+    },
+    "strong_wind:10": {
+      "annual_rows": 480,
+      "cells": 1466386,
+      "cells_with_events": 480,
+      "errors": [],
+      "max_days_ge_50kt": 0,
+      "max_days_ge_65kt": 0,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 2,
+        "dropped_unlocated": 21175,
+        "family_rows_baseline": 21178,
+        "usable_events_hitting_max_radius": 3,
+        "usable_located": 3
+      },
+      "status": "pass"
+    },
+    "strong_wind:15": {
+      "annual_rows": 1069,
+      "cells": 1466386,
+      "cells_with_events": 1069,
+      "errors": [],
+      "max_days_ge_50kt": 0,
+      "max_days_ge_65kt": 0,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 2,
+        "dropped_unlocated": 21175,
+        "family_rows_baseline": 21178,
+        "usable_events_hitting_max_radius": 3,
+        "usable_located": 3
+      },
+      "status": "pass"
+    },
+    "strong_wind:25": {
+      "annual_rows": 2978,
+      "cells": 1466386,
+      "cells_with_events": 2978,
+      "errors": [],
+      "max_days_ge_50kt": 0,
+      "max_days_ge_65kt": 0,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 2,
+        "dropped_unlocated": 21175,
+        "family_rows_baseline": 21178,
+        "usable_events_hitting_max_radius": 3,
+        "usable_located": 3
+      },
+      "status": "pass"
+    },
+    "strong_wind:50": {
+      "annual_rows": 11894,
+      "cells": 1466386,
+      "cells_with_events": 11894,
+      "errors": [],
+      "max_days_ge_50kt": 0,
+      "max_days_ge_65kt": 0,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 2,
+        "dropped_unlocated": 21175,
+        "family_rows_baseline": 21178,
+        "usable_events_hitting_max_radius": 3,
+        "usable_located": 3
+      },
+      "status": "pass"
+    },
+    "thunderstorm_wind:10": {
+      "annual_rows": 13638866,
+      "cells": 1466386,
+      "cells_with_events": 1199092,
+      "errors": [],
+      "max_days_ge_50kt": 227,
+      "max_days_ge_65kt": 36,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 163,
+        "family_rows_baseline": 324625,
+        "usable_events_hitting_max_radius": 324215,
+        "usable_located": 324462
+      },
+      "status": "pass"
+    },
+    "thunderstorm_wind:15": {
+      "annual_rows": 17671078,
+      "cells": 1466386,
+      "cells_with_events": 1313527,
+      "errors": [],
+      "max_days_ge_50kt": 274,
+      "max_days_ge_65kt": 51,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 163,
+        "family_rows_baseline": 324625,
+        "usable_events_hitting_max_radius": 324215,
+        "usable_located": 324462
+      },
+      "status": "pass"
+    },
+    "thunderstorm_wind:25": {
+      "annual_rows": 21686055,
+      "cells": 1466386,
+      "cells_with_events": 1418746,
+      "errors": [],
+      "max_days_ge_50kt": 387,
+      "max_days_ge_65kt": 82,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 163,
+        "family_rows_baseline": 324625,
+        "usable_events_hitting_max_radius": 324215,
+        "usable_located": 324462
+      },
+      "status": "pass"
+    },
+    "thunderstorm_wind:50": {
+      "annual_rows": 26064910,
+      "cells": 1466386,
+      "cells_with_events": 1463736,
+      "errors": [],
+      "max_days_ge_50kt": 712,
+      "max_days_ge_65kt": 178,
+      "stats": {
+        "dropped_bad_date": 0,
+        "dropped_magnitude_missing": 0,
+        "dropped_unlocated": 163,
+        "family_rows_baseline": 324625,
+        "usable_events_hitting_max_radius": 324215,
+        "usable_located": 324462
+      },
+      "status": "pass"
+    }
+  },
+  "status": "pass",
+  "wind_rows": 588879
+}

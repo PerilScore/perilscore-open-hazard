@@ -1,0 +1,8 @@
+{
+  "centroids_inside_any_mosaic": 668457,
+  "errors": [],
+  "partial_limit": null,
+  "rows": 1466386,
+  "screening_sentence": "Centroid sample of the NOAA NHC National Storm Surge Risk Map Version 4 high-tide SLOSH MOM inundation GeoTIFF. Class 1 is the 0 to 1 foot bin, class 2 is 1 to 2 feet, and class 21 is above 20 feet. Class 99 is a leveed area, not a depth. Null is outside the raster or nodata, not a depth of zero. NHC states this is a city or community education screen, not a parcel-level or grid-cell determination, and not a substitute for an evacuation map.",
+  "status": "pass"
+}

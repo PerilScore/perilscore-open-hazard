@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "rows": 1466386,
+  "centroid_hits": 1062534,
+  "no_polygon_at_centroid": 403852,
+  "coastal_high_hazard_class_counts": {
+    "other": 1056533,
+    "nan": 403852,
+    "VE": 4424,
+    "coastal_ae": 1577
+  },
+  "zone_v_centroids": 196,
+  "fld_zone_counts": {
+    "X": 797778,
+    "nan": 403852,
+    "D": 148393,
+    "A": 68403,
+    "AE": 41150,
+    "VE": 4424,
+    "OPEN WATER": 921,
+    "AH": 677,
+    "AO": 556,
+    "V": 196,
+    "A99": 36
+  },
+  "static_bfe_present": 19843,
+  "states_with_zero_hits": [],
+  "sentinel_checks": [
+    {
+      "name": "Miami",
+      "h3_res7": "8744a1128ffffff",
+      "direct_point_fld_zone": "AE",
+      "centroid_fld_zone": "X",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "X",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "Miami Beach",
+      "h3_res7": "8744a111dffffff",
+      "direct_point_fld_zone": "AE",
+      "centroid_fld_zone": "AE",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "AE",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "New Orleans",
+      "h3_res7": "874446425ffffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": "X",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "X",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "Houston",
+      "h3_res7": "87446ca99ffffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": "AE",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "AE",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "Charleston",
+      "h3_res7": "8744d071dffffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": null,
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": null
+    },
+    {
+      "name": "New York",
+      "h3_res7": "872a100d6ffffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": "X",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "X",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "Chicago",
+      "h3_res7": "872664c1affffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": "X",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "X",
+      "direct_at_centroid_reason": "polygon_hit"
+    },
+    {
+      "name": "Atlanta",
+      "h3_res7": "8744c1a81ffffff",
+      "direct_point_fld_zone": "X",
+      "centroid_fld_zone": "X",
+      "direct_point_coastal_class": "other",
+      "centroid_coastal_class": "other",
+      "direct_at_centroid_fld_zone": "X",
+      "direct_at_centroid_reason": "polygon_hit"
+    }
+  ],
+  "errors": [],
+  "generated_at_utc": "2026-12-18T17:23:20Z"
+}

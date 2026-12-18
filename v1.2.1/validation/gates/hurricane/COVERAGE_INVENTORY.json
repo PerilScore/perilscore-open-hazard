@@ -1,0 +1,251 @@
+{
+  "gap": "This inventory does not add states and does not rerun the Holland model. A wider footprint needs a new wind reconstruction. No wind column is copied into the expansion output.",
+  "new_wind_values_written": false,
+  "published_file": "/home/alex/Documents/PerilScore-H3/release/open-hazard-v1.0.6/layers/h3_hurricane_open_v1_level7.parquet",
+  "published_model_version": [
+    "hurricane_open_v2.0"
+  ],
+  "published_quantity_id": [
+    "willoughby2006_sustained_and_3s_gust_mph_kt"
+  ],
+  "published_resolution": [
+    7
+  ],
+  "published_rows": 389725,
+  "published_sha256_after": "5df7ed2abb8bb5ba4bbc24894ddfa0c0f8884fab14cf75da01d3bf7617662bd6",
+  "published_sha256_before": "5df7ed2abb8bb5ba4bbc24894ddfa0c0f8884fab14cf75da01d3bf7617662bd6",
+  "quantity_id": "holland_hurricane_coverage_inventory_no_new_winds",
+  "state_rows": [
+    {
+      "n_cells": 26277,
+      "n_wind_null": 1520,
+      "n_withheld_reason_null": 24757,
+      "state_abbrev": "AL",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 824,
+        "return period below tropical-storm threshold (< 34 kt)": 696,
+        "value_present": 24757
+      }
+    },
+    {
+      "n_cells": 2514,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 2514,
+      "state_abbrev": "CT",
+      "withheld_reason_counts": {
+        "value_present": 2514
+      }
+    },
+    {
+      "n_cells": 34,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 34,
+      "state_abbrev": "DC",
+      "withheld_reason_counts": {
+        "value_present": 34
+      }
+    },
+    {
+      "n_cells": 1080,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 1080,
+      "state_abbrev": "DE",
+      "withheld_reason_counts": {
+        "value_present": 1080
+      }
+    },
+    {
+      "n_cells": 32479,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 32479,
+      "state_abbrev": "FL",
+      "withheld_reason_counts": {
+        "value_present": 32479
+      }
+    },
+    {
+      "n_cells": 31657,
+      "n_wind_null": 656,
+      "n_withheld_reason_null": 31001,
+      "state_abbrev": "GA",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 440,
+        "return period below tropical-storm threshold (< 34 kt)": 216,
+        "value_present": 31001
+      }
+    },
+    {
+      "n_cells": 2789,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 2789,
+      "state_abbrev": "HI",
+      "withheld_reason_counts": {
+        "value_present": 2789
+      }
+    },
+    {
+      "n_cells": 22582,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 22582,
+      "state_abbrev": "LA",
+      "withheld_reason_counts": {
+        "value_present": 22582
+      }
+    },
+    {
+      "n_cells": 4259,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 4259,
+      "state_abbrev": "MA",
+      "withheld_reason_counts": {
+        "value_present": 4259
+      }
+    },
+    {
+      "n_cells": 5693,
+      "n_wind_null": 135,
+      "n_withheld_reason_null": 5558,
+      "state_abbrev": "MD",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 135,
+        "value_present": 5558
+      }
+    },
+    {
+      "n_cells": 15989,
+      "n_wind_null": 873,
+      "n_withheld_reason_null": 15116,
+      "state_abbrev": "ME",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 656,
+        "return period below tropical-storm threshold (< 34 kt)": 217,
+        "value_present": 15116
+      }
+    },
+    {
+      "n_cells": 23241,
+      "n_wind_null": 4041,
+      "n_withheld_reason_null": 19200,
+      "state_abbrev": "MS",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 3614,
+        "return period below tropical-storm threshold (< 34 kt)": 427,
+        "value_present": 19200
+      }
+    },
+    {
+      "n_cells": 28258,
+      "n_wind_null": 1755,
+      "n_withheld_reason_null": 26503,
+      "state_abbrev": "NC",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 1247,
+        "return period below tropical-storm threshold (< 34 kt)": 508,
+        "value_present": 26503
+      }
+    },
+    {
+      "n_cells": 4435,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 4435,
+      "state_abbrev": "NH",
+      "withheld_reason_counts": {
+        "value_present": 4435
+      }
+    },
+    {
+      "n_cells": 4030,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 4030,
+      "state_abbrev": "NJ",
+      "withheld_reason_counts": {
+        "value_present": 4030
+      }
+    },
+    {
+      "n_cells": 23908,
+      "n_wind_null": 6430,
+      "n_withheld_reason_null": 17478,
+      "state_abbrev": "NY",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 5414,
+        "return period below tropical-storm threshold (< 34 kt)": 1016,
+        "value_present": 17478
+      }
+    },
+    {
+      "n_cells": 2447,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 2447,
+      "state_abbrev": "PR",
+      "withheld_reason_counts": {
+        "value_present": 2447
+      }
+    },
+    {
+      "n_cells": 616,
+      "n_wind_null": 0,
+      "n_withheld_reason_null": 616,
+      "state_abbrev": "RI",
+      "withheld_reason_counts": {
+        "value_present": 616
+      }
+    },
+    {
+      "n_cells": 17722,
+      "n_wind_null": 17,
+      "n_withheld_reason_null": 17705,
+      "state_abbrev": "SC",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 17,
+        "value_present": 17705
+      }
+    },
+    {
+      "n_cells": 117790,
+      "n_wind_null": 70457,
+      "n_withheld_reason_null": 47333,
+      "state_abbrev": "TX",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 67665,
+        "return period below tropical-storm threshold (< 34 kt)": 2792,
+        "value_present": 47333
+      }
+    },
+    {
+      "n_cells": 21925,
+      "n_wind_null": 4854,
+      "n_withheld_reason_null": 17071,
+      "state_abbrev": "VA",
+      "withheld_reason_counts": {
+        "no hurricane exposure modelled": 3861,
+        "return period below tropical-storm threshold (< 34 kt)": 993,
+        "value_present": 17071
+      }
+    }
+  ],
+  "states_present": [
+    "AL",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MS",
+    "NC",
+    "NH",
+    "NJ",
+    "NY",
+    "PR",
+    "RI",
+    "SC",
+    "TX",
+    "VA"
+  ],
+  "status": "pass"
+}

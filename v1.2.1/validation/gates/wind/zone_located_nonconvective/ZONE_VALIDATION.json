@@ -1,0 +1,363 @@
+{
+  "method": "Zone report placed on its NWS public forecast zone polygon (state postal code + CZ_FIPS). A land cell counts the report when the EPSG:5070 planar distance from the cell centroid to the zone polygon is <= radius_statute_mi (0 inside the zone). Point reports that carry BEGIN_LAT/BEGIN_LON use centroid-to-point distance. Zone shapefiles: NWS z_16ap26 (primary), z_18mr25 (fallback for ids absent from z_16ap26). Unmatched zone ids are not placed.",
+  "zone_files": [
+    {
+      "name": "z_16ap26",
+      "url": "https://www.weather.gov/source/gis/Shapefiles/WSOM/z_16ap26.zip"
+    },
+    {
+      "name": "z_18mr25",
+      "url": "https://www.weather.gov/source/gis/Shapefiles/WSOM/z_18mr25.zip"
+    }
+  ],
+  "generated_at_utc": "2026-12-18T17:20:36Z",
+  "families": {
+    "high_wind": {
+      "stats": {
+        "family_rows_baseline": 65808,
+        "usable_rows": 65808,
+        "point_reports_with_coordinates": 18,
+        "zone_reports_without_coordinates": 65782,
+        "zone_reports_matched_to_zone_polygon": 53444,
+        "zone_reports_unmatched_zone_id": 12338,
+        "county_reports_without_coordinates_not_placed": 8,
+        "zone_match_share": 0.8124,
+        "unmatched_zone_ids_top": [
+          {
+            "zone_key": "TX258",
+            "CZ_NAME": "GUADALUPE MOUNTAINS OF CULBERSON COUNTY",
+            "n": 726
+          },
+          {
+            "zone_key": "MT009",
+            "CZ_NAME": "NORTH ROCKY MOUNTAIN FRONT",
+            "n": 465
+          },
+          {
+            "zone_key": "MT048",
+            "CZ_NAME": "SOUTHERN ROCKY MOUNTAIN FRONT",
+            "n": 329
+          },
+          {
+            "zone_key": "MT010",
+            "CZ_NAME": "EASTERN GLACIER",
+            "n": 293
+          },
+          {
+            "zone_key": "OR002",
+            "CZ_NAME": "CENTRAL OREGON COAST",
+            "n": 270
+          },
+          {
+            "zone_key": "MT012",
+            "CZ_NAME": "CASCADE",
+            "n": 237
+          },
+          {
+            "zone_key": "OR001",
+            "CZ_NAME": "NORTHERN OREGON COAST",
+            "n": 236
+          },
+          {
+            "zone_key": "CA095",
+            "CZ_NAME": "KERN CTY MTNS",
+            "n": 183
+          },
+          {
+            "zone_key": "WA021",
+            "CZ_NAME": "SOUTH COAST",
+            "n": 173
+          },
+          {
+            "zone_key": "MT044",
+            "CZ_NAME": "TOOLE",
+            "n": 170
+          },
+          {
+            "zone_key": "CA054",
+            "CZ_NAME": "LOS ANGELES COUNTY MOUNTAINS EXCLUDING THE SANTA MONICA RANGE",
+            "n": 169
+          },
+          {
+            "zone_key": "TX074",
+            "CZ_NAME": "DAVIS / APACHE MOUNTAINS AREA",
+            "n": 164
+          },
+          {
+            "zone_key": "MT051",
+            "CZ_NAME": "FERGUS",
+            "n": 153
+          },
+          {
+            "zone_key": "MT015",
+            "CZ_NAME": "MADISON",
+            "n": 143
+          },
+          {
+            "zone_key": "UT005",
+            "CZ_NAME": "GREAT SALT LAKE DESERT AND MOUNTAINS",
+            "n": 137
+          },
+          {
+            "zone_key": "MT050",
+            "CZ_NAME": "JUDITH BASIN",
+            "n": 137
+          },
+          {
+            "zone_key": "CA196",
+            "CZ_NAME": "TEHACHAPI AREA",
+            "n": 136
+          },
+          {
+            "zone_key": "MT014",
+            "CZ_NAME": "SOUTHERN LEWIS AND CLARK",
+            "n": 136
+          },
+          {
+            "zone_key": "NM523",
+            "CZ_NAME": "CENTRAL HIGHLANDS",
+            "n": 133
+          },
+          {
+            "zone_key": "AK027",
+            "CZ_NAME": "DIXON ENTRANCE TO CAPE DECISION COASTAL AREA",
+            "n": 130
+          },
+          {
+            "zone_key": "CA053",
+            "CZ_NAME": "VENTURA COUNTY MOUNTAINS",
+            "n": 126
+          },
+          {
+            "zone_key": "NM526",
+            "CZ_NAME": "SOUTH CENTRAL MOUNTAINS",
+            "n": 118
+          },
+          {
+            "zone_key": "WA503",
+            "CZ_NAME": "WESTERN WHATCOM COUNTY",
+            "n": 116
+          },
+          {
+            "zone_key": "CA099",
+            "CZ_NAME": "SE KERN CTY DESERT",
+            "n": 113
+          },
+          {
+            "zone_key": "MT049",
+            "CZ_NAME": "EASTERN TETON",
+            "n": 112
+          }
+        ]
+      },
+      "radii": {
+        "10": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1350412,
+          "max_days_ge_50kt": 727,
+          "max_days_ge_65kt": 201
+        },
+        "15": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1380362,
+          "max_days_ge_50kt": 759,
+          "max_days_ge_65kt": 218
+        },
+        "25": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1418609,
+          "max_days_ge_50kt": 798,
+          "max_days_ge_65kt": 251
+        },
+        "50": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1459333,
+          "max_days_ge_50kt": 901,
+          "max_days_ge_65kt": 286
+        }
+      }
+    },
+    "strong_wind": {
+      "stats": {
+        "family_rows_baseline": 21178,
+        "usable_rows": 21176,
+        "point_reports_with_coordinates": 3,
+        "zone_reports_without_coordinates": 21170,
+        "zone_reports_matched_to_zone_polygon": 19555,
+        "zone_reports_unmatched_zone_id": 1615,
+        "county_reports_without_coordinates_not_placed": 3,
+        "zone_match_share": 0.9237,
+        "unmatched_zone_ids_top": [
+          {
+            "zone_key": "CA098",
+            "CZ_NAME": "INDIAN WELLS VLY",
+            "n": 82
+          },
+          {
+            "zone_key": "CA099",
+            "CZ_NAME": "SE KERN CTY DESERT",
+            "n": 82
+          },
+          {
+            "zone_key": "CA095",
+            "CZ_NAME": "KERN CTY MTNS",
+            "n": 77
+          },
+          {
+            "zone_key": "CA507",
+            "CZ_NAME": "NORTH BAY MOUNTAINS",
+            "n": 76
+          },
+          {
+            "zone_key": "CA511",
+            "CZ_NAME": "EAST BAY HILLS AND THE DIABLO RANGE",
+            "n": 73
+          },
+          {
+            "zone_key": "PA069",
+            "CZ_NAME": "BUCKS",
+            "n": 59
+          },
+          {
+            "zone_key": "PA068",
+            "CZ_NAME": "MONTGOMERY",
+            "n": 57
+          },
+          {
+            "zone_key": "PA067",
+            "CZ_NAME": "CHESTER",
+            "n": 54
+          },
+          {
+            "zone_key": "CA089",
+            "CZ_NAME": "W CENTRAL S.J. VALLEY",
+            "n": 48
+          },
+          {
+            "zone_key": "CA090",
+            "CZ_NAME": "E CENTRAL S.J. VALLEY",
+            "n": 42
+          },
+          {
+            "zone_key": "CA092",
+            "CZ_NAME": "SE S.J. VALLEY",
+            "n": 36
+          },
+          {
+            "zone_key": "CA091",
+            "CZ_NAME": "SW S.J. VALLEY",
+            "n": 32
+          },
+          {
+            "zone_key": "OR006",
+            "CZ_NAME": "GREATER  PORTLAND METRO AREA",
+            "n": 31
+          },
+          {
+            "zone_key": "HI005",
+            "CZ_NAME": "OAHU SOUTH SHORE",
+            "n": 29
+          },
+          {
+            "zone_key": "VT012",
+            "CZ_NAME": "WINDSOR",
+            "n": 24
+          },
+          {
+            "zone_key": "CA190",
+            "CZ_NAME": "CENTRAL SIERRA FOOTHILLS",
+            "n": 24
+          },
+          {
+            "zone_key": "CA093",
+            "CZ_NAME": "S SIERRA FOOTHILLS",
+            "n": 23
+          },
+          {
+            "zone_key": "HI008",
+            "CZ_NAME": "OAHU KOOLAU",
+            "n": 21
+          },
+          {
+            "zone_key": "CA189",
+            "CZ_NAME": "BAKERSFIELD",
+            "n": 19
+          },
+          {
+            "zone_key": "HI025",
+            "CZ_NAME": "BIG ISLAND NORTH AND EAST",
+            "n": 18
+          },
+          {
+            "zone_key": "WA508",
+            "CZ_NAME": "SEATTLE/BREMERTON AREA",
+            "n": 16
+          },
+          {
+            "zone_key": "WA504",
+            "CZ_NAME": "SOUTHWEST INTERIOR",
+            "n": 16
+          },
+          {
+            "zone_key": "WA507",
+            "CZ_NAME": "EVERETT AND VICINITY",
+            "n": 15
+          },
+          {
+            "zone_key": "WA509",
+            "CZ_NAME": "TACOMA AREA",
+            "n": 14
+          },
+          {
+            "zone_key": "OR007",
+            "CZ_NAME": "CENTRAL WILLAMETTE VALLEY",
+            "n": 12
+          }
+        ]
+      },
+      "radii": {
+        "10": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 956388,
+          "max_days_ge_50kt": 4,
+          "max_days_ge_65kt": 1
+        },
+        "15": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1037812,
+          "max_days_ge_50kt": 4,
+          "max_days_ge_65kt": 1
+        },
+        "25": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1148729,
+          "max_days_ge_50kt": 4,
+          "max_days_ge_65kt": 1
+        },
+        "50": {
+          "status": "pass",
+          "errors": [],
+          "cells": 1466386,
+          "cells_with_events": 1313615,
+          "max_days_ge_50kt": 5,
+          "max_days_ge_65kt": 1
+        }
+      }
+    }
+  },
+  "status": "pass"
+}

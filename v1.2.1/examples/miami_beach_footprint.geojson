@@ -1,0 +1,38 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "illustrative square footprint, about 40 m across, not a real building"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.1302,
+       25.7905
+      ],
+      [
+       -80.12979999999999,
+       25.7905
+      ],
+      [
+       -80.12979999999999,
+       25.7909
+      ],
+      [
+       -80.1302,
+       25.7909
+      ],
+      [
+       -80.1302,
+       25.7905
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

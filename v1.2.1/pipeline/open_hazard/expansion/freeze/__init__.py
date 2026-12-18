@@ -1,0 +1,1 @@
+"""GHCN-Daily freeze measurements."""

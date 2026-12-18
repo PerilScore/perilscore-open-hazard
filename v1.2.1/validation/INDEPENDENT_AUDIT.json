@@ -1,0 +1,135 @@
+{
+  "edition": "open-hazard-v1.2.1",
+  "gates": {
+    "expansion/flood/POINT_VERSUS_HEX.json": "pass",
+    "expansion/freeze/VALIDATION.json": "pass",
+    "expansion/hail/VALIDATION.json": "pass",
+    "expansion/hurricane/COVERAGE_INVENTORY.json": "pass",
+    "expansion/shoreline/EXCLUSION.json": null,
+    "expansion/shoreline/VALIDATION.json": "pass",
+    "expansion/surge/FEMA_CENTROID_VALIDATION.json": "pass",
+    "expansion/surge/SLOSH_VALIDATION.json": "pass",
+    "expansion/tornado/VALIDATION.json": "pass",
+    "expansion/wildfire/SENTINEL_VALIDATION.json": "sentinel_only",
+    "expansion/wildfire/VALIDATION.json": "pass",
+    "expansion/wind/BUILD_REPORT.json": "pass",
+    "expansion/wind/coverage.json": null,
+    "expansion/wind/high_wind/radius_10mi/validation.json": "pass",
+    "expansion/wind/high_wind/radius_15mi/validation.json": "pass",
+    "expansion/wind/high_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/high_wind/radius_50mi/validation.json": "pass",
+    "expansion/wind/marine_high_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/marine_strong_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/marine_thunderstorm_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/strong_wind/radius_10mi/validation.json": "pass",
+    "expansion/wind/strong_wind/radius_15mi/validation.json": "pass",
+    "expansion/wind/strong_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/strong_wind/radius_50mi/validation.json": "pass",
+    "expansion/wind/thunderstorm_wind/radius_10mi/validation.json": "pass",
+    "expansion/wind/thunderstorm_wind/radius_15mi/validation.json": "pass",
+    "expansion/wind/thunderstorm_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/thunderstorm_wind/radius_50mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/ZONE_VALIDATION.json": "pass",
+    "expansion/wind/zone_located_nonconvective/high_wind/radius_10mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/high_wind/radius_15mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/high_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/high_wind/radius_50mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/strong_wind/radius_10mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/strong_wind/radius_15mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/strong_wind/radius_25mi/validation.json": "pass",
+    "expansion/wind/zone_located_nonconvective/strong_wind/radius_50mi/validation.json": "pass"
+  },
+  "checks": [
+    {
+      "file": "expansion/wind/thunderstorm_wind/radius_25mi/cells.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/hail/cells.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/tornado/ef2plus_within_10mi.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/wildfire/neighborhood.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/surge/slosh_hightide_centroid.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/surge/fema_nfhl_centroid_res7.parquet",
+      "rows": 1466386
+    },
+    {
+      "file": "expansion/wind/zone_located_nonconvective/high_wind/radius_25mi/cells.parquet",
+      "rows": 1466386
+    },
+    {
+      "wind_baseline_days65_le_days50": true,
+      "wind_obs_classes_sum": true,
+      "wind_mg_share_of_located_obs": 0.12135063316438278,
+      "wind_eg_share_of_located_obs": 0.8773040483511287,
+      "forbidden_columns": []
+    },
+    {
+      "annual_days_sum_equals_cell_days_share": 1.0,
+      "annual_years": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "hail_credibility_zero_when_no_reports": true,
+      "hail_prior_null_share": 0.0,
+      "hail_mrms": [
+        "not_on_disk"
+      ],
+      "hail_reports_sum": 318271
+    },
+    {
+      "freeze_return_period_values": [
+        "not_fit"
+      ],
+      "freeze_cells": 61796
+    },
+    {
+      "slosh_inside": 668457,
+      "slosh_sentence_present": "column screening_limitation holds code community_screen_not_parcel_or_grid_cell on all rows; full sentence is in SLOSH_VALIDATION.json"
+    },
+    {
+      "fema_hits": 1062534,
+      "fema_VE": 4424,
+      "fema_coastal_ae": 1577
+    },
+    {
+      "base_v106_identical": true
+    }
+  ],
+  "errors": [],
+  "status": "pass",
+  "notes": [
+    "Local absolute paths inside expansion JSON gate files record where the build ran on the DGX Spark."
+  ]
+}
