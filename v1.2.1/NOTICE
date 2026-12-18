@@ -1,0 +1,71 @@
+Open hazard measurements, edition v1.0.2.
+
+This bundle does not relicense the upstream works. PerilScore releases the whole bundle under CC BY 4.0, including the Parquet layers, the data dictionary, the manifest, the coverage file, and the notices. The public-domain or CC0 status of an upstream input is that provider's own statement, quoted with its URL in SOURCE_NOTICES.json and in the per-source sections below. It is not a grant or a warranty by PerilScore. There is no warranty. These measurements are not a flood-zone determination.
+
+redistribution_claim stays not_claimed for FEMA NFHL (S_FLD_HAZ_AR), LANDFIRE LF2024 FBFM40, and the Census 2021 cartographic county boundary. Each of those notices records a URL and a short quote. None of the quotes is a public-domain or CC0 dedication of the file this bundle used. Other notices keep the claims already recorded there.
+
+Cite the dataset as the PerilScore organization, using CITATION.cff. The author is the organization, not a person. No DOI is set. The license field is CC-BY-4.0. Nothing in this edition was pushed, tagged, or uploaded.
+
+The OpenFEMA endorsement sentence and the NHC surge sentence ("not for parcel-level assessment") belong to later editions. They are not part of this v1.0.2 notice.
+
+Per-source attribution and disclaimers follow.
+
+## census_cb_2021_county
+
+County labels on a hit come from the U.S. Census Bureau 2021 cartographic county boundary at 1:500,000 (the Census 2021 cartographic county file cb_2021_us_county_500k.zip). It is not a legal shoreline. The file's ISO use constraint states: "These products are free to use in a product or publication, however acknowledgement must be given to the U.S. Census Bureau as the source." The terms page is https://www.census.gov/programs-surveys/geography/technical-documentation/naming-convention/cartographic-boundary-file.html. That statement is not a public-domain or CC0 dedication, so redistribution_claim stays not_claimed. Name the Census Bureau if you repeat the boundary source. The join does not drop a cell that misses a polygon.
+
+## census_geocoder_addresses
+
+Most fire station coordinates were geocoded with the U.S. Census Bureau Geocoder (https://geocoding.geo.census.gov/geocoder/). Acknowledge the U.S. Census Bureau as the geocoder. Every point was also checked to fall inside the registry state using the Census 2023 cartographic state boundary at 1:500,000. No redistribution statement was recorded, so redistribution_claim stays not_claimed.
+
+## fema_nfhl_s_fld_haz_ar
+
+Flood fractions are derived from FEMA NFHL. They are not a flood zone determination and must not be used to rate flood insurance or enforce the mandatory purchase requirement. FEMA.gov says most material on that site "may be copied and distributed without permission" (https://www.fema.gov/about/website-information). The NFHL page says a county or state GIS download can be used in GIS applications and custom maps (https://www.fema.gov/flood-maps/national-flood-hazard-layer). Neither sentence names this S_FLD_HAZ_AR extract or grants a public-domain or CC0 dedication, so redistribution_claim stays not_claimed. sfha_fraction is a share of cell area or null. 0 is not stored.
+
+## landfire_lf2024_fbfm40
+
+Attribute LANDFIRE LF2024 FBFM40 (USGS/USDA LANDFIRE) when you share fuel-model values from this bundle. USGS Open-File Report 2023-1045 states: "Although this information product, for the most part, is in the public domain, it also may contain copyrighted materials as noted in the text." https://doi.org/10.3133/ofr20231045. That caveat is why redistribution_claim stays not_claimed. The column is a fuel-model code at the H3 centroid, not a burn probability. LF2025 is not in this edition.
+
+## noaa_hurdat2_holland_derivative
+
+HURDAT2 is a NOAA National Hurricane Center input. NWS states that its pages are "in the public domain, unless specifically noted otherwise" (https://www.weather.gov/disclaimer). Do not claim NWS or NHC material as your own, imply endorsement, or present altered data as official. The NWS name and logo are trademarks. SPC and NWS informational products may be incomplete; that incompleteness sentence was recorded without its own URL and is not the basis of the redistribution claim. The wind_*_sustained_kt columns are a PerilScore Holland 1980 derivative, covered only by the bundle license. They are not an ASCE 7-22 3-second gust. The exact HURDAT2 file used by tropycal was not pinned.
+
+## noaa_storm_events_spc_hail_derivative
+
+Storm Events details files are NOAA NCEI inputs. NCEI states: "These data are in the public domain in the United States." (Open Data Policy NCEI-PD-10-2-02, https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf). The SPC climatology is an NWS input. NWS states that its pages are "in the public domain, unless specifically noted otherwise" (https://www.weather.gov/disclaimer). Do not claim the data as your own, imply endorsement, or present altered values as official. The NWS name and logo are trademarks. SPC says its information may be incomplete. That sentence was recorded without a URL and is not the basis of the redistribution claim. blended_estimate_p_report_ge_1in, blended_estimate_p_report_ge_2in, and hail_100yr_in are a PerilScore derivative covered only by the bundle license. The probabilities are blended estimates, not observed annual rates. A null hail_100yr_in was withheld, not a finding that hail cannot occur. They are not MRMS. This edition does not record the SPC node spacing. The published v1.0.0 layer is the 49-state CONUS catalog rebuild: 1,466,386 rows, footer sampling catalog_rebuild, provisional false.
+
+## spc_tornado_catalog_derivative
+
+The tornado catalog is a NOAA Storm Prediction Center input. SPC is part of the National Weather Service. NWS states that its pages are "in the public domain, unless specifically noted otherwise" (https://www.weather.gov/disclaimer). Do not claim the catalog as your own, imply endorsement, or present altered counts as official. The NWS name and logo are trademarks. SPC says its information may be incomplete. That sentence was recorded without a URL and is not the basis of the redistribution claim. The published crossing counts are a PerilScore derivative covered only by the bundle license. centerline_touch_probability is the chance a historical centerline touches the cell, not a building hit. years_per_historical_centerline_crossing is not a design return period, and it is null when the count is 0. ef2_plus_path_km is null outside the 20 path states AL, AR, GA, IA, IL, IN, KS, KY, LA, MN, MO, MS, ND, NE, OH, OK, SD, TN, TX, WI, and a null path length is not zero.
+
+## supplemental_geocoding
+
+Some fire station coordinates came from supplemental commercial geocoding. The published files do not say which rows. Each coordinate was accepted only if it fell inside the registry state and was not a city, ZIP, neighborhood or road-only centroid. The geocode column is exact or approximate. No redistribution claim is made for these coordinates beyond the bundle license.
+
+## terrain_slope
+
+Give proper credit to the U.S. Geological Survey for the 3DEP 1-arc-second elevation input. USGS states: "USGS-authored or produced data and information are considered to be in the U.S. Public Domain." https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits. That statement is the provider's, not a warranty by PerilScore. slope_deg is a PerilScore derivative (latitude-correct pixel size) and is covered only by the bundle license. This edition does not use SRTM. SRTM tile-service terms were not reviewed.
+
+## usfa_national_fire_department_registry
+
+Fire station records come from the U.S. Fire Administration National Fire Department Registry (https://apps.usfa.fema.gov/registry/), downloaded 2026-12-14. The registry is self-reported and many departments list only a headquarters address. No terms of use were found on the download pages, so redistribution_claim stays not_claimed. Name the U.S. Fire Administration if you repeat the source. This layer does not state or imply USFA endorsement. A row is a geocoded registry address, not a verified station footprint.
+
+## usgs_nsd_fire_stations
+
+Some fire station coordinates are mapped station points from the USGS National Structures Dataset (The National Map), data refreshed October 2026. USGS states: "USGS-authored or produced data and information are considered to be in the U.S. Public Domain." (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). That statement is the provider's, not a warranty by PerilScore. Give credit to the U.S. Geological Survey.
+
+## usgs_nshm_2023r2_conus
+
+This fragment did not include notice_text.
+
+Citation: U.S. Geological Survey, revised 2023 50-state National Seismic Hazard Model, CONUS 2023.R2, DOI 10.5066/P14VGAV4.
+
+License notes: "This work is marked with CC0 1.0 Universal" (https://www.sciencebase.gov/catalog/item/67f8202ad4be024f83a3a018).
+
+## usgs_vs30_global_slope
+
+This fragment did not include notice_text.
+
+Citation: U.S. Geological Survey global slope-based Vs30, https://earthquake.usgs.gov/data/vs30/.
+
+License notes: "USGS-authored or produced data and information are considered to be in the U.S. Public Domain." (https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).

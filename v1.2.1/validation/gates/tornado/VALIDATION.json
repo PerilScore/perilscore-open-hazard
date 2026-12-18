@@ -1,0 +1,60 @@
+{
+  "cells_with_a_track": 775070,
+  "city_pattern": {
+    "cities": [
+      {
+        "h3_index": "8726c18f2ffffff",
+        "name": "Oklahoma City",
+        "tornado_tracks_within_10mi": 37
+      },
+      {
+        "h3_index": "8726cb912ffffff",
+        "name": "Dallas",
+        "tornado_tracks_within_10mi": 12
+      },
+      {
+        "h3_index": "8726e3c6cffffff",
+        "name": "Wichita",
+        "tornado_tracks_within_10mi": 17
+      },
+      {
+        "h3_index": "872664c1affffff",
+        "name": "Chicago",
+        "tornado_tracks_within_10mi": 1
+      },
+      {
+        "h3_index": "8744a1128ffffff",
+        "name": "Miami",
+        "tornado_tracks_within_10mi": 4
+      },
+      {
+        "h3_index": "8728d542cffffff",
+        "name": "Seattle",
+        "tornado_tracks_within_10mi": 1
+      },
+      {
+        "h3_index": "87268cda8ffffff",
+        "name": "Denver",
+        "tornado_tracks_within_10mi": 6
+      },
+      {
+        "h3_index": "8744c1a81ffffff",
+        "name": "Atlanta",
+        "tornado_tracks_within_10mi": 8
+      },
+      {
+        "h3_index": "87288439cffffff",
+        "name": "Boise",
+        "tornado_tracks_within_10mi": 0
+      }
+    ],
+    "pattern_errors": []
+  },
+  "errors": [],
+  "max_tracks": 41,
+  "rows": 1466386,
+  "sample_note": "Path samples are every 2 km along the recorded centerline. A missing end (0, 0) stays the start point.",
+  "sample_points": 120767,
+  "segments": 13497,
+  "status": "pass"
+}
