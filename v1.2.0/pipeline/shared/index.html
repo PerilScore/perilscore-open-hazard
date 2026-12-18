@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3 Score Preview</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #header {
+            position: sticky;
+            top: 0;
+            background: white;
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 3px solid #1e40af;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            background: #f8fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+        }
+
+        .radio-group input[type="radio"] {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            accent-color: #1e40af;
+        }
+
+        #status {
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            color: #1a1a1a;
+        }
+
+        #map {
+            width: 100%;
+            height: calc(100vh - 73px);
+        }
+
+        .loading {
+            opacity: 0.6;
+        }
+
+        /* Popup styling */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .popup-content {
+            padding: 0.5rem;
+        }
+
+        .popup-content h3 {
+            margin-bottom: 0.75rem;
+            color: #1e40af;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #1e40af;
+            padding-bottom: 0.5rem;
+        }
+
+        .popup-content table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .popup-content td {
+            padding: 0.4rem 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .popup-content td:first-child {
+            font-weight: 600;
+            color: #555;
+            width: 80px;
+        }
+
+        .popup-content td:last-child {
+            color: #333;
+            word-break: break-all;
+        }
+
+        .popup-content tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Map legend */
+        .legend {
+            position: absolute;
+            bottom: 30px;
+            right: 10px;
+            z-index: 1000;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border: 2px solid #1e40af;
+            font-size: 0.85rem;
+        }
+
+        .legend h4 {
+            margin: 0 0 8px 0;
+            font-size: 0.9rem;
+            color: #1e40af;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 4px 0;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 14px;
+            margin-right: 8px;
+            border: 1px solid #333;
+            border-radius: 2px;
+        }
+
+        .legend-label {
+            font-size: 0.8rem;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="header-left">
+            <img src="logo-icon-blue.png" alt="Logo" class="logo">
+            <h1>Hurricane Score</h1>
+        </div>
+        <div class="controls">
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="level" value="4" checked>
+                    Level 4
+                </label>
+                <label>
+                    <input type="radio" name="level" value="5">
+                    Level 5
+                </label>
+                <label>
+                    <input type="radio" name="level" value="7">
+                    Level 7
+                </label>
+                <label>
+                    <input type="radio" name="level" value="8">
+                    Level 8
+                </label>
+            </div>
+            <div id="status">Loading...</div>
+        </div>
+    </div>
+    <div id="map">
+        <div class="legend">
+            <h4>Hurricane Risk</h4>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ef4444; opacity: 0.6;"></div>
+                <div class="legend-label">Very High (80-100)</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f97316; opacity: 0.5;"></div>
+                <div class="legend-label">High (60-80)</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f59e0b; opacity: 0.4;"></div>
+                <div class="legend-label">Moderate (40-60)</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #84cc16; opacity: 0.4;"></div>
+                <div class="legend-label">Low (20-40)</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #10b981; opacity: 0.3;"></div>
+                <div class="legend-label">Very Low (0-20)</div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #3b82f6; opacity: 0.3;"></div>
+                <div class="legend-label">Unscored</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- H3-js library -->
+    <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+
+    <script>
+        // Initialize map centered on the Gulf Coast region
+        const map = L.map('map').setView([30.0, -90.0], 5);
+
+        // Add OpenStreetMap tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Store current layer group
+        let currentLayerGroup = null;
+        let currentLevel = 4;
+
+        // Color palette for hexagons
+        const colors = {
+            fill: '#3b82f6',
+            stroke: '#1e40af'
+        };
+
+        // Load and display H3 cells
+        async function loadCells(level) {
+            // Update status
+            document.getElementById('status').textContent = `Loading Level ${level}...`;
+            document.getElementById('status').classList.add('loading');
+
+            console.log('Loading cells for level:', level);
+            console.log('h3 object:', h3);
+
+            try {
+                const response = await fetch(`/api/cells/${level}`);
+                const data = await response.json();
+
+                console.log('Received data:', data);
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Clear existing layer
+                if (currentLayerGroup) {
+                    map.removeLayer(currentLayerGroup);
+                }
+
+                currentLayerGroup = L.layerGroup();
+
+                // Add each H3 cell as a polygon
+                let count = 0;
+                for (const cell of data.cells) {
+                    try {
+                        // Get the boundary coordinates [lat, lng] pairs
+                        // h3-js v4 uses cellToBoundary which returns [lat, lng] pairs
+                        const boundary = h3.cellToBoundary(cell.h3_cell);
+
+                        if (count === 0) {
+                            console.log('First cell:', cell.h3_cell);
+                            console.log('Boundary:', boundary);
+                        }
+
+                        // Color hexagons based on risk score
+                        let fillColor = colors.fill;  // Default blue
+                        let fillOpacity = 0.3;
+
+                        if (cell.score !== null && cell.score !== undefined) {
+                            const score = parseFloat(cell.score);
+                            if (score >= 80) {
+                                fillColor = '#ef4444';  // Very High - red
+                                fillOpacity = 0.6;
+                            } else if (score >= 60) {
+                                fillColor = '#f97316';  // High - orange
+                                fillOpacity = 0.5;
+                            } else if (score >= 40) {
+                                fillColor = '#f59e0b';  // Moderate - amber
+                                fillOpacity = 0.4;
+                            } else if (score >= 20) {
+                                fillColor = '#84cc16';  // Low - lime
+                                fillOpacity = 0.4;
+                            } else {
+                                fillColor = '#10b981';  // Very Low - green
+                                fillOpacity = 0.3;
+                            }
+                        }
+
+                        // cellToBoundary returns [lat, lng] which is what Leaflet expects
+                        const polygon = L.polygon(boundary, {
+                            color: colors.stroke,
+                            fillColor: fillColor,
+                            fillOpacity: fillOpacity,
+                            weight: 1,
+                            opacity: 0.6
+                        });
+
+                        // Create popup content
+                        const hasScore = cell.score !== null && cell.score !== undefined;
+                        const scoreValue = hasScore ? parseFloat(cell.score).toFixed(2) : 'N/A';
+
+                        // Determine risk category and color
+                        let riskCategory = 'Unscored';
+                        let riskColor = '#6b7280';
+                        if (hasScore) {
+                            const score = parseFloat(cell.score);
+                            if (score < 20) {
+                                riskCategory = 'Very Low';
+                                riskColor = '#10b981';
+                            } else if (score < 40) {
+                                riskCategory = 'Low';
+                                riskColor = '#84cc16';
+                            } else if (score < 60) {
+                                riskCategory = 'Moderate';
+                                riskColor = '#f59e0b';
+                            } else if (score < 80) {
+                                riskCategory = 'High';
+                                riskColor = '#f97316';
+                            } else {
+                                riskCategory = 'Very High';
+                                riskColor = '#ef4444';
+                            }
+                        }
+
+                        let popupContent = `
+                            <div class="popup-content">
+                                <h3>Hurricane Risk Assessment</h3>
+                                <table>
+                                    <tr>
+                                        <td><strong>Overall Score:</strong></td>
+                                        <td><span style="color: ${riskColor}; font-weight: bold; font-size: 1.1em;">${scoreValue}</span> <span style="color: ${riskColor};">(${riskCategory})</span></td>
+                                    </tr>
+                        `;
+
+                        // Add component scores if available
+                        if (cell.score_track_density !== null && cell.score_track_density !== undefined) {
+                            popupContent += `
+                                    <tr style="background: none;">
+                                        <td colspan="2" style="padding-top: 8px; font-weight: 600; color: #1e40af; border-top: 1px solid #e2e8f0; padding-top: 8px;">Component Breakdown:</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Track Density:</td>
+                                        <td><strong>${parseFloat(cell.score_track_density).toFixed(1)}</strong> <span style="color: #666; font-size: 0.85em;">(40% weight)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Coast Proximity:</td>
+                                        <td><strong>${parseFloat(cell.score_distance_coast).toFixed(1)}</strong> <span style="color: #666; font-size: 0.85em;">(30% weight)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Max Intensity:</td>
+                                        <td><strong>${parseFloat(cell.score_max_intensity).toFixed(1)}</strong> <span style="color: #666; font-size: 0.85em;">(20% weight)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Track Frequency:</td>
+                                        <td><strong>${parseFloat(cell.score_track_frequency).toFixed(1)}</strong> <span style="color: #666; font-size: 0.85em;">(10% weight)</span></td>
+                                    </tr>
+                            `;
+
+                            if (cell.confidence !== null && cell.confidence !== undefined) {
+                                const confColor = cell.confidence >= 75 ? '#10b981' : cell.confidence >= 50 ? '#f59e0b' : '#ef4444';
+                                popupContent += `
+                                    <tr style="background: none;">
+                                        <td>Data Confidence:</td>
+                                        <td><strong style="color: ${confColor};">${cell.confidence}%</strong></td>
+                                    </tr>
+                                `;
+                            }
+                        } else {
+                            // If no component data, add note
+                            popupContent += `
+                                    <tr style="background: none;">
+                                        <td colspan="2" style="padding-top: 8px; font-style: italic; color: #666; font-size: 0.85em;">Component scores: Calculating...</td>
+                                    </tr>
+                            `;
+                        }
+
+                        popupContent += `
+                                    <tr style="background: none;">
+                                        <td colspan="2" style="padding-top: 8px; font-weight: 600; color: #1e40af;">Location:</td>
+                                    </tr>
+                                    <tr>
+                                        <td>State:</td>
+                                        <td>${cell.state || 'N/A'}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>County:</td>
+                                        <td>${cell.county || 'N/A'}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>H3 Cell:</td>
+                                        <td style="font-size: 0.75em;">${cell.h3_cell}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Resolution:</td>
+                                        <td>Level ${level}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        `;
+
+                        polygon.bindPopup(popupContent);
+
+                        // Highlight on hover
+                        polygon.on('mouseover', function() {
+                            this.setStyle({
+                                fillOpacity: 0.6,
+                                weight: 2
+                            });
+                        });
+
+                        polygon.on('mouseout', function() {
+                            this.setStyle({
+                                fillOpacity: 0.3,
+                                weight: 1
+                            });
+                        });
+
+                        currentLayerGroup.addLayer(polygon);
+                        count++;
+                    } catch (err) {
+                        console.error('Error creating polygon for cell:', cell.h3_cell, err);
+                        continue;
+                    }
+                }
+
+                currentLayerGroup.addTo(map);
+
+                console.log('Added', count, 'polygons to map');
+                console.log('Layer group:', currentLayerGroup);
+
+                // Update status
+                document.getElementById('status').textContent =
+                    `Loaded ${count.toLocaleString()} cells (Level ${level})`;
+                document.getElementById('status').classList.remove('loading');
+
+            } catch (error) {
+                console.error('Error loading cells:', error);
+                document.getElementById('status').textContent = `Error: ${error.message}`;
+                document.getElementById('status').classList.remove('loading');
+            }
+        }
+
+        // Handle radio button changes
+        document.querySelectorAll('input[name="level"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                currentLevel = parseInt(e.target.value);
+                loadCells(currentLevel);
+            });
+        });
+
+        // Initial load
+        loadCells(currentLevel);
+    </script>
+</body>
+</html>

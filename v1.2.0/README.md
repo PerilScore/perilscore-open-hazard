@@ -1,0 +1,77 @@
+# PerilScore open-hazard v1.2.0 — expansion edition
+
+Publisher: PerilScore.com. License: CC BY 4.0 for the PerilScore compilation, with the upstream notices in `base-v1.0.6/NOTICE` and `base-v1.0.6/SOURCE_NOTICES.json`.
+
+This edition adds measurements beside open-hazard v1.0.6. It does not replace v1.0.0 through v1.0.6 or the shoreline-tidal v1.0.0 companion. `base-v1.0.6/` is a byte-identical copy of the v1.0.6 release, and `shoreline-tidal-v1.0.0/` holds the shoreline-tidal v1.0.0 Parquet sources the query tool reads (GeoPackage copies stay at the original shoreline-tidal location).
+
+Everything here is a physical measurement with units, source, and vintage. There is no score, no insurance eligibility rule, and no underwriting threshold. The 50 kt and 65 kt wind cuts, the hail size cuts, and the freeze thresholds are named measurement cuts.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `expansion/` | New v1.2.0 products and their gate JSON files |
+| `base-v1.0.6/` | Unchanged v1.0.6 layers, dictionary, notices |
+| `shoreline-tidal-v1.0.0/` | NOAA CUSP ocean shoreline and USGS NHD tidal water sources for distance queries |
+| `tools/expansion_query.py` | Point and building-footprint query tool |
+| `examples/` | Documented example queries and their saved results |
+| `pipeline/` | Expansion pipeline source used to build and query these products |
+| `DATA_DICTIONARY.md` | Column definitions for the expansion products |
+| `GAPS.md` | What credible open data cannot support in this edition |
+| `HURRICANE_NOTES.md` | Hurricane coverage, reproducibility, and uncertainty notes |
+| `validation/` | Independent audit of the staged products |
+| `SHA256SUMS` | Checksums of every file in this directory |
+
+## New products
+
+| Track | Product | Grid |
+|---|---|---|
+| 1 Inland thunderstorm wind | `expansion/wind/thunderstorm_wind/radius_{10,15,25,50}mi/{cells,annual}.parquet`, raw extract `expansion/wind/wind_events_raw.parquet` | CONUS H3 res 7, 1,466,386 cells |
+| 1 Non-convective and marine evaluation | `expansion/wind/{high_wind,strong_wind}/radius_*`, `expansion/wind/marine_*` | same |
+| 1 Non-convective wind located by NWS forecast zone | `expansion/wind/zone_located_nonconvective/` | same |
+| 2 Coastal and tidal water distance | Query tool plus `expansion/shoreline/{EXCLUSION,VALIDATION}.json` | point or footprint query |
+| 3 Storm surge | `expansion/surge/slosh_hightide_centroid.parquet`, `expansion/surge/fema_nfhl_centroid_res7.parquet` | CONUS H3 res 7 centroid |
+| 4 Freeze | `expansion/freeze/{stations,cells}.parquet` | GHCN-Daily stations; cells with a station |
+| 5 Hail | `expansion/hail/{cells,reports_deduped}.parquet` | CONUS H3 res 7 |
+| 5 Tornado | `expansion/tornado/ef2plus_within_10mi.parquet` | CONUS H3 res 7 |
+| 5 Wildfire | `expansion/wildfire/neighborhood.parquet` | CONUS H3 res 7 |
+| 5 Hurricane | `expansion/hurricane/COVERAGE_INVENTORY.json` | inventory of the v1.0.6 file |
+| 5 Flood | `expansion/flood/POINT_VERSUS_HEX.json` plus the query tool | point versus hex |
+
+### Track 1 — thunderstorm wind
+
+Source: NOAA NCEI Storm Events details, 1996–2024, https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/. Baseline 2005–2024 (20 years). For each land cell the product counts distinct local event days per year within the radius of the cell centroid, separately at ≥50 kt and ≥65 kt, with raw event counts, measured (MG) versus estimated (EG) observation counts and shares, years with a located event, maximum magnitude, and the annual history. `MAGNITUDE_TYPE` values other than MG and EG stay `OTHER`; blank stays null.
+
+Most inland High Wind and Strong Wind reports are NWS zone reports with no begin coordinate: in 2005–2024, 65,782 of 65,808 High Wind rows and 21,172 of 21,178 Strong Wind rows have no coordinate. The point-radius `high_wind` and `strong_wind` directories therefore rest on 18 and 3 located reports. `zone_located_nonconvective/` places each zone report on its NWS public forecast zone polygon (NWS `z_16ap26`, fallback `z_18mr25`) and counts it when the cell centroid is within the radius of the zone polygon. 81.24% of High Wind and 92.37% of Strong Wind zone reports match a current zone id; retired or renumbered zone ids are listed in `zone_report_placement.parquet` and are not placed. Zone distance is planar in EPSG:5070. Treat these as an evaluation of non-convective wind, separate from the thunderstorm-wind baseline.
+
+### Track 2 — coastal and tidal water distance
+
+The expansion plan defines Track 2 as a query result, not a national H3 dump. `tools/expansion_query.py` answers point and building-footprint queries with separate distances to the open ocean (NOAA CUSP) and to connected tidal waterways (USGS NHD bays, estuaries, tidal rivers, intracoastal canals), plus foreshore and all tidal water. Each layer returns the nearest coordinate, feature id, feature class, connectivity basis, and CUSP horizontal accuracy where available. Footprint queries measure from the footprint edge and also return the centroid distance. The eight Lake Erie foreshore polygons in northwest Pennsylvania are excluded from queries; the published shoreline-tidal v1.0.0 bytes are unchanged. No national centroid-distance table ships in this edition: the exact local azimuthal equidistant query takes seconds per inland point, so a national table is left for a later edition.
+
+```
+python tools/expansion_query.py point --lat 47.6062 --lon -122.3321 --layers shoreline
+python tools/expansion_query.py footprint --geojson examples/baltimore_footprint.geojson
+python tools/expansion_query.py examples
+```
+
+Exact FEMA point intersections need FEMA NFHL state GeoPackages, which are not redistributed here. Pass `--nfhl-dir` to a directory of `nfhl_XX.gpkg` files. Without it, the tool still returns the resolution-7 centroid NFHL result and the published hex fraction.
+
+### Track 3 — storm surge and coastal flood
+
+`slosh_hightide_centroid.parquet` samples NOAA NHC National Storm Surge Risk Maps Version 4 high-tide SLOSH MOM inundation for categories 1–5 at each land-cell centroid. NHC describes these maps as a community-scale screen, not a parcel or grid-cell determination.
+
+`fema_nfhl_centroid_res7.parquet` records the FEMA NFHL polygon that contains each land-cell centroid: `fld_zone`, `zone_subty`, `sfha_tf`, `static_bfe_ft`, `depth_ft`, coastal high-hazard class (`VE`, `coastal_ae`, `other`), and a `zone_v_flag`. A centroid with no polygon is null with reason `no_nfhl_polygon_at_centroid`, which is not zone X. LiMWA, vertical datum, and vertical uncertainty are not in the local NFHL extract and stay null with reason `not_in_local_nfhl_extract`.
+
+### Track 4 — freeze
+
+GHCN-Daily 1991–2020 station climatology: mean freezing days per eligible year (daily minimum ≤ 0 °C), extreme minimum and the empirical 1st percentile, longest consecutive runs with minimum or maximum ≤ 0 °C, and counts of hard-freeze runs of at least 3 days at or below 20 °F, 24 °F, and 28 °F. No return period is fitted. Cells without a station are absent, not zero. Alaska, Hawaii, and Puerto Rico stations are kept in the station table.
+
+## Source notices
+
+NOAA CUSP: Credit NOAA National Geodetic Survey, Continually Updated Shoreline Product. Data set is not for use in litigation. NOAA makes no warranty, expressed or implied. Not for navigational purposes; provided "as is".
+
+USGS NHD: Credit U.S. Geological Survey, National Hydrography Dataset (high resolution).
+
+FEMA NFHL results are not a flood-zone determination and must not be used to rate flood insurance or enforce the mandatory purchase requirement.
+
+NWS public forecast zones: NOAA National Weather Service, https://www.weather.gov/gis/PublicZones.

@@ -1,0 +1,248 @@
+{
+  "cells_with_reports": 159488,
+  "city_pattern": {
+    "city_containing_cells": [
+      {
+        "h3_index": "8726c18f2ffffff",
+        "hail_reports": 15,
+        "name": "Oklahoma City",
+        "tornado_tracks_within_10mi": 35
+      },
+      {
+        "h3_index": "8726cb912ffffff",
+        "hail_reports": 43,
+        "name": "Dallas",
+        "tornado_tracks_within_10mi": 12
+      },
+      {
+        "h3_index": "8726e3c6cffffff",
+        "hail_reports": 42,
+        "name": "Wichita",
+        "tornado_tracks_within_10mi": 14
+      },
+      {
+        "h3_index": "872664c1affffff",
+        "hail_reports": 1,
+        "name": "Chicago",
+        "tornado_tracks_within_10mi": 1
+      },
+      {
+        "h3_index": "8744a1128ffffff",
+        "hail_reports": 8,
+        "name": "Miami",
+        "tornado_tracks_within_10mi": 4
+      },
+      {
+        "h3_index": "8728d542cffffff",
+        "hail_reports": 0,
+        "name": "Seattle",
+        "tornado_tracks_within_10mi": 1
+      },
+      {
+        "h3_index": "87268cda8ffffff",
+        "hail_reports": 13,
+        "name": "Denver",
+        "tornado_tracks_within_10mi": 6
+      },
+      {
+        "h3_index": "8744c1a81ffffff",
+        "hail_reports": 0,
+        "name": "Atlanta",
+        "tornado_tracks_within_10mi": 8
+      },
+      {
+        "h3_index": "87288439cffffff",
+        "hail_reports": 0,
+        "name": "Boise",
+        "tornado_tracks_within_10mi": 0
+      }
+    ],
+    "pattern_errors": []
+  },
+  "coverage": {
+    "files": [
+      {
+        "hail_rows": 10826,
+        "name": "StormEvents_details_1996.csv.gz",
+        "sha256": "0cf62719f39ef03304e1c37cdc0321d841bf85fa4d076cd09128105911e198f4",
+        "year": 1996
+      },
+      {
+        "hail_rows": 8612,
+        "name": "StormEvents_details_1997.csv.gz",
+        "sha256": "da977ef40f71ed88d52440a676357a44d7b3c7b20ea91a59f899ef37df874c15",
+        "year": 1997
+      },
+      {
+        "hail_rows": 12561,
+        "name": "StormEvents_details_1998.csv.gz",
+        "sha256": "3a64d3c3b9300987ebca9853d7b9fe79e759684c59be28f9baff71144285d060",
+        "year": 1998
+      },
+      {
+        "hail_rows": 10146,
+        "name": "StormEvents_details_1999.csv.gz",
+        "sha256": "ceffc19509a4dba8df22eea558033c1aee16e8a722c864acf0690a1a5ce0027e",
+        "year": 1999
+      },
+      {
+        "hail_rows": 11296,
+        "name": "StormEvents_details_2000.csv.gz",
+        "sha256": "af9dfc3524e4d43b3d709c501be07eb2d2793812262494fae6ab8fda92b621bb",
+        "year": 2000
+      },
+      {
+        "hail_rows": 12224,
+        "name": "StormEvents_details_2001.csv.gz",
+        "sha256": "31c831292cbcbf09b51f2e819cbd68f2542f2871174731d7e94f6bae37666c1d",
+        "year": 2001
+      },
+      {
+        "hail_rows": 12540,
+        "name": "StormEvents_details_2002.csv.gz",
+        "sha256": "133136ee5b2a042f0cc6b97900241b1a74e9bb90e41b26fbe712d8f779c61139",
+        "year": 2002
+      },
+      {
+        "hail_rows": 13915,
+        "name": "StormEvents_details_2003.csv.gz",
+        "sha256": "f318a2846c0af38354985141bee87630915f53ea721fd711a31e0838618a292a",
+        "year": 2003
+      },
+      {
+        "hail_rows": 13164,
+        "name": "StormEvents_details_2004.csv.gz",
+        "sha256": "355b209819cf7b0ebd78a4e426d037de47f20002850b649aa608ec66b1cb0d30",
+        "year": 2004
+      },
+      {
+        "hail_rows": 13808,
+        "name": "StormEvents_details_2005.csv.gz",
+        "sha256": "40b656259041f44743aaf8f63bb03ede594082bbbcd8e544a21ebbb66781a7ca",
+        "year": 2005
+      },
+      {
+        "hail_rows": 16656,
+        "name": "StormEvents_details_2006.csv.gz",
+        "sha256": "405eea5fefd2f8104ee27cb25ef6ef23c4cfbe619d2fdd3acfbe7400e69ca21c",
+        "year": 2006
+      },
+      {
+        "hail_rows": 12712,
+        "name": "StormEvents_details_2007.csv.gz",
+        "sha256": "880182a854a32e59a3b19023d4e115567cada3562d6a679fe7b92b7140456fda",
+        "year": 2007
+      },
+      {
+        "hail_rows": 17768,
+        "name": "StormEvents_details_2008.csv.gz",
+        "sha256": "fde4049518dbe7c66a46309999702327e5a2ac4b2063d82b8642cae9b815c4cf",
+        "year": 2008
+      },
+      {
+        "hail_rows": 13313,
+        "name": "StormEvents_details_2009.csv.gz",
+        "sha256": "899b901eb208991c8799d45fb02bd87e1c8a01de38d0faaad7322b2298ad1788",
+        "year": 2009
+      },
+      {
+        "hail_rows": 10918,
+        "name": "StormEvents_details_2010.csv.gz",
+        "sha256": "d1c7902d6e04c3d4cb9b7cb2ddd387116aa53186ac97c28a0f7c2d0ec1319875",
+        "year": 2010
+      },
+      {
+        "hail_rows": 17331,
+        "name": "StormEvents_details_2011.csv.gz",
+        "sha256": "55ca74f7af94f252d8039a475fd18569c0da2a02b6857e8307b5dc01077a10bd",
+        "year": 2011
+      },
+      {
+        "hail_rows": 13385,
+        "name": "StormEvents_details_2012.csv.gz",
+        "sha256": "17910198c886d78a142c47d437f18eaf57807a8a494ad1158f5bdcb7cbf5cee8",
+        "year": 2012
+      },
+      {
+        "hail_rows": 9625,
+        "name": "StormEvents_details_2013.csv.gz",
+        "sha256": "5be455fcb2d934c30d83bfef10b93ced9a4f5af50373c70ee0392ca423e5a912",
+        "year": 2013
+      },
+      {
+        "hail_rows": 9964,
+        "name": "StormEvents_details_2014.csv.gz",
+        "sha256": "89249e62b68fcc9c3623ece81532b7f53c4d9b1a868ca5405df3b3914f71dc5b",
+        "year": 2014
+      },
+      {
+        "hail_rows": 9398,
+        "name": "StormEvents_details_2015.csv.gz",
+        "sha256": "20ff2ebc8133fe2c09f6e78fd2976b0904be2e9309cb76b10492930d290a000c",
+        "year": 2015
+      },
+      {
+        "hail_rows": 9407,
+        "name": "StormEvents_details_2016.csv.gz",
+        "sha256": "4a3ff1bc9f9cc49ad74353e56d0cbc4681fae384c006343e3e0d80713843f934",
+        "year": 2016
+      },
+      {
+        "hail_rows": 10398,
+        "name": "StormEvents_details_2017.csv.gz",
+        "sha256": "becc8b7da37be60e534e1d778312237dc4910a6b832ad2ad1551208d2096dca2",
+        "year": 2017
+      },
+      {
+        "hail_rows": 7863,
+        "name": "StormEvents_details_2018.csv.gz",
+        "sha256": "93410154656397454bdb3243e1697e71da011f72e335db8da242a1584eec31c9",
+        "year": 2018
+      },
+      {
+        "hail_rows": 8992,
+        "name": "StormEvents_details_2019.csv.gz",
+        "sha256": "32846270e7d301ec29e136bd006f55f188f82468aeacbc028935c05c7425ca0a",
+        "year": 2019
+      },
+      {
+        "hail_rows": 7677,
+        "name": "StormEvents_details_2020.csv.gz",
+        "sha256": "6570cfb39698279ea523363ef3d52fdba677c59f371fc3db3cb5043fccaab3bd",
+        "year": 2020
+      },
+      {
+        "hail_rows": 6272,
+        "name": "StormEvents_details_2021.csv.gz",
+        "sha256": "68643bcfcdd3fccb27e263ebaae11f1fa8483178c19befca5703b0a41d8b55b0",
+        "year": 2021
+      },
+      {
+        "hail_rows": 7180,
+        "name": "StormEvents_details_2022.csv.gz",
+        "sha256": "c7635ac2ac44d4b825c28504ce0a2ee7bedf1942ccc5cc22ab2b1e2e83f36070",
+        "year": 2022
+      },
+      {
+        "hail_rows": 11761,
+        "name": "StormEvents_details_2023.csv.gz",
+        "sha256": "491fdc4ada3f37156efeb5fdb194457542971aeb50553b3a53ca80574aff2a3b",
+        "year": 2023
+      },
+      {
+        "hail_rows": 8941,
+        "name": "StormEvents_details_2024.csv.gz",
+        "sha256": "b8f7cc28a4d0cea4c0d3965f15e5911bfb01d7771ded24af44148bb6d01f5ade",
+        "year": 2024
+      }
+    ],
+    "hail_rows": 328653
+  },
+  "deduped_rows": 318950,
+  "errors": [],
+  "located_rows": 327734,
+  "mrms_mesh": "not_on_disk",
+  "raw_hail_rows": 328653,
+  "status": "pass",
+  "unmapped_state_reports": 103
+}

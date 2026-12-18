@@ -1,0 +1,39 @@
+{
+  "errors": [],
+  "hard_freeze_min_days": 3,
+  "hard_freeze_thresholds_c": {
+    "le_20f": -6.666666666666667,
+    "le_24f": -4.444444444444445,
+    "le_28f": -2.2222222222222223
+  },
+  "n_cells_with_a_station": 61796,
+  "n_stations": 78855,
+  "n_stations_on_conus_land_grid": 76175,
+  "pattern_errors": [],
+  "return_period_fit_values": [
+    "not_fit"
+  ],
+  "state_contrast": {
+    "AK": {
+      "extreme_min_c": -58.9,
+      "mean_freezing_days": 199.57
+    },
+    "FL": {
+      "extreme_min_c": -13.3,
+      "mean_freezing_days": 7.41
+    },
+    "MN": {
+      "extreme_min_c": -51.1,
+      "mean_freezing_days": 169.86
+    },
+    "ND": {
+      "extreme_min_c": -45.6,
+      "mean_freezing_days": 181.22
+    },
+    "TX": {
+      "extreme_min_c": -27.2,
+      "mean_freezing_days": 41.07
+    }
+  },
+  "status": "pass"
+}

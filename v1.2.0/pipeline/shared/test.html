@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>H3 Test</title>
+</head>
+<body>
+    <h1>H3 Library Test</h1>
+    <pre id="output"></pre>
+
+    <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        let results = [];
+
+        results.push('H3 library loaded: ' + (typeof h3 !== 'undefined'));
+        results.push('Available h3 methods: ' + Object.keys(h3).join(', '));
+
+        // Test with one of our actual cells
+        const testCell = '8426d33ffffffff';
+        results.push('\nTesting with cell: ' + testCell);
+
+        try {
+            // Try different method names
+            if (typeof h3.h3ToGeoBoundary === 'function') {
+                results.push('h3ToGeoBoundary exists');
+                const boundary = h3.h3ToGeoBoundary(testCell);
+                results.push('Boundary: ' + JSON.stringify(boundary, null, 2));
+            }
+
+            if (typeof h3.cellToBoundary === 'function') {
+                results.push('cellToBoundary exists');
+                const boundary = h3.cellToBoundary(testCell);
+                results.push('Boundary: ' + JSON.stringify(boundary, null, 2));
+            }
+
+            if (typeof h3.h3ToGeo === 'function') {
+                results.push('h3ToGeo exists');
+                const center = h3.h3ToGeo(testCell);
+                results.push('Center: ' + JSON.stringify(center));
+            }
+        } catch (err) {
+            results.push('Error: ' + err.message);
+        }
+
+        output.textContent = results.join('\n');
+    </script>
+</body>
+</html>
