@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.5 (2026-12-16)
+
+Data (all six H3 hazard layers):
+- Added coastal and boundary H3 cells whose polygons intersect U.S. Census land (`state_method = census_cb_2021_largest_overlap`), filling shoreline and island gaps along CONUS coasts:
+  - Earthquake (res 8): 10,264,674 -> 10,296,106 rows (+31,432)
+  - Flood (res 8): 10,264,702 -> 10,296,115 rows (+31,413)
+  - Wildfire (res 8): 10,264,702 -> 10,296,115 rows (+31,413)
+  - Hail (res 7): 1,466,386 -> 1,476,350 rows (+9,964)
+  - Tornado (res 7): 1,466,386 -> 1,476,350 rows (+9,964)
+  - Hurricane (res 7): 296,606 -> 301,209 rows (+4,603)
+- Fire stations (`us_fire_stations_open_v1.parquet`, `fire_stations/us_fire_stations_open_v1.geojson`) are unchanged (31,892 rows, byte-identical to v1.0.2).
+- Companion dataset added under `shoreline-tidal/v1.0.0/`: NOAA CUSP open-ocean shoreline (323,670 segments), classified coastal shoreline (1,273,198 segments), and USGS NHD high-resolution tidal water (327,323 features) in GeoParquet 1.1 and GeoPackage formats.
+
+## v1.0.3 / v1.0.4 (2026-12-15)
+
+Data (wildfire):
+- Added 30 m Wildfire Hazard Potential (`whp_mean`, `whp_pixel_count`) and annual burn probability (`burn_probability_mean`, `burn_probability_pixel_count`) from USDA Forest Service Wildfire Risk to Communities, 2nd edition, 2024 (RDS-2020-0016-2), averaged over pixels whose centers fall inside each H3 resolution-8 cell. (Tile builds shipped as v1.0.3 / v1.0.4; full Parquet bundle published in v1.0.5.)
+
 ## v1.0.2 (2026-12-14)
 
 Data (flood only):

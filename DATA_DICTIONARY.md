@@ -1,8 +1,16 @@
-<!-- open hazard dictionary --edition v1.0.2; do not edit -->
+<!-- open hazard dictionary --edition v1.0.5; do not edit -->
 
 # Open hazard pack v1
 
-Physical H3 measurements. There is no blended score, no quantile band, and no composite.
+Edition v1.0.5. Physical H3 measurements. There is no blended score, no quantile band, and no composite.
+
+## Edition v1.0.5 changes
+
+- Wildfire (added in v1.0.3/v1.0.4 tile builds, in the full Parquet bundle from v1.0.5): four columns from USDA Forest Service Wildfire Risk to Communities, 2nd edition, 2024 (RDS-2020-0016-2): `whp_mean`, `whp_pixel_count`, `burn_probability_mean`, and `burn_probability_pixel_count`. See Wildfire, resolution 8.
+- Coastal and boundary coverage (v1.0.5): H3 cells whose polygons intersect U.S. Census land (`state_method = census_cb_2021_largest_overlap`) were added to all six hazard layers, filling shoreline and island gaps along CONUS coasts. Row counts in v1.0.5: earthquake 10,296,106; flood 10,296,115; wildfire 10,296,115 (resolution 8); hail 1,476,350; tornado 1,476,350; hurricane 301,209 (resolution 7). Fire stations stay at 31,892 rows.
+- Some counts later in this dictionary describe earlier editions and are labeled that way, for example "This edition has 10,264,674 earthquake rows" and hurricane "296,606 cells" (both v1.0.2 counts). `COVERAGE.json` is unchanged from v1.0.2.
+- Probability and share columns are stored as fractions from 0 to 1 in the Parquet files (`burn_probability_mean`, `blended_estimate_p_report_ge_1in`, `blended_estimate_p_report_ge_2in`, `centerline_touch_probability`, `sfha_fraction`). The browser tool in this repository displays them as percentages.
+- Companion dataset: Ocean Shoreline & Tidal Water v1.0.0 under `shoreline-tidal/v1.0.0/` on the Hugging Face dataset. It is a set of reference layers, not H3 cells, and is described in the README and in `shoreline-tidal/v1.0.0/README.md`.
 
 The release bundle stores each layer under `layers/`. `RELEASE_MANIFEST.json` records the path, row count, resolution, sha256, and source vintage of each file.
 
@@ -141,9 +149,13 @@ Join on `parent_state_abbrev`. `census_cartographic_state` is the display name a
 | `fuel_model_name` | Scott and Burgan short code for that integer (`GR2`, `NB1`). Null when the code is unknown. |
 | `slope_deg` | Slope in degrees from the USGS 3DEP 1-arc-second DEM, at the centroid |
 | `slope_in_domain` | True if and only if `slope_deg` is finite |
+| `whp_mean` | Mean 30 m Wildfire Hazard Potential index across pixels whose center falls in the H3 resolution-8 cell (USFS Wildfire Risk to Communities, 2nd edition, 2024, RDS-2020-0016-2). Null when no valid WHP pixel center falls in the cell (846 rows in v1.0.5). |
+| `whp_pixel_count` | Count of valid 30 m WHP pixels whose center falls in the cell. |
+| `burn_probability_mean` | Mean 30 m annual burn probability across pixels whose center falls in the H3 resolution-8 cell (USFS Wildfire Risk to Communities, 2nd edition, 2024, RDS-2020-0016-2). Null when no valid pixel center falls in the cell (846 rows in v1.0.5). |
+| `burn_probability_pixel_count` | Count of valid 30 m burn-probability pixels whose center falls in the cell. |
 | `census_cartographic_state` | Display state name. Not the join key. |
 
-Slope is derived from USGS 3DEP 1-arc-second tiles with source dates from 2013-09-11 through 2026-06-10 (1,244 tiles; filename years 2013 through 2026). The mosaic is `the USGS 3DEP 1-arc-second slope mosaic` in EPSG:4269. Each slope pixel uses per-row geodesic spacing on GRS80, not a fixed 30 m pixel. Cell centroids are WGS84. The sampler reprojects those centroids to EPSG:4269 and reads the pixel there. A slope_deg of 0 is flat ground. This edition has no null `slope_deg`, and `slope_in_domain` is true on every row. A null slope would mean the centroid is outside that mosaic or next to a DEM void, not flat terrain, and `slope_in_domain` would be false. `burn_probability` is not in this pack. No FSim raster is on disk.
+Slope is derived from USGS 3DEP 1-arc-second tiles with source dates from 2013-09-11 through 2026-06-10 (1,244 tiles; filename years 2013 through 2026). The mosaic is `the USGS 3DEP 1-arc-second slope mosaic` in EPSG:4269. Each slope pixel uses per-row geodesic spacing on GRS80, not a fixed 30 m pixel. Cell centroids are WGS84. The sampler reprojects those centroids to EPSG:4269 and reads the pixel there. A slope_deg of 0 is flat ground. This edition has no null `slope_deg`, and `slope_in_domain` is true on every row. A null slope would mean the centroid is outside that mosaic or next to a DEM void, not flat terrain, and `slope_in_domain` would be false. Since v1.0.3 (and included in v1.0.5), `whp_mean`, `whp_pixel_count`, `burn_probability_mean`, and `burn_probability_pixel_count` are included from USDA Forest Service Wildfire Risk to Communities, 2nd edition (2024, RDS-2020-0016-2, 30 m).
 
 Holland 1980 parametric sustained wind in knots, copied from the Holland return-period model run, after land friction 0.85, water friction 0.88, the storm-class Holland B table from 1.10 to 2.50, and translational asymmetry 0.65. This release did not refit those knobs. Not an ASCE 7-22 3-second gust. Known-storm residuals of about 19 to 50 kt are documented in the Holland method notes and are not re-validated here. The footprint is the eight coastal states in the Holland return-period model run.
 

@@ -19,6 +19,7 @@
 </head>
 <body>
   <h1>Open hazard measurements</h1>
+  <p class="edition">Edition v1.0.5. Probability and share values are shown as percentages.</p>
   <p id="status">Open hazard cell lookup. The map libraries have not loaded yet. If this sentence stays here, this page was opened as a file and the browser blocked the CDN modules. Serve this folder over http, or use tools/lookup.py.</p>
   <noscript><p>JavaScript is off, so the map libraries cannot load. Use tools/lookup.py.</p></noscript>
   <label>Latitude <input id="lat" type="number" step="any" value="25.7617"></label>
@@ -30,7 +31,7 @@
       <option value="h3_tornado_open_v1_level7.parquet" data-res="7">Tornado, resolution 7</option>
       <option value="h3_earthquake_open_v1_level8.parquet" data-res="8">Earthquake, resolution 8</option>
       <option value="h3_flood_open_v1_level8.parquet" data-res="8">Flood, resolution 8</option>
-      <option value="h3_wildfire_open_v1_level8.parquet" data-res="8">Wildfire fuel and slope, resolution 8</option>
+      <option value="h3_wildfire_open_v1_level8.parquet" data-res="8">Wildfire fuel, slope, hazard potential, and burn probability, resolution 8</option>
       <option value="us_fire_stations_open_v1.parquet" data-res="8">Fire stations, resolution 8</option>
     </select>
   </label>
@@ -64,14 +65,14 @@
       wind_500yr_sustained_kt: "500-year sustained wind, knots",
       n_storms_sampled: "Storms sampled for this cell",
       wind_withheld_reason: "Why a sustained wind is null",
-      sfha_fraction: "Share of the cell inside a loaded special flood hazard area polygon",
+      sfha_fraction: "Share of the cell inside a loaded special flood hazard area polygon, %",
       sfha_reason: "Why the flood share is null",
-      blended_estimate_p_report_ge_1in: "Blended estimate of a hail report at or above 1 inch",
-      blended_estimate_p_report_ge_2in: "Blended estimate of a hail report at or above 2 inches",
+      blended_estimate_p_report_ge_1in: "Blended estimate of a hail report at or above 1 inch, %",
+      blended_estimate_p_report_ge_2in: "Blended estimate of a hail report at or above 2 inches, %",
       hail_100yr_in: "Blended 100-year hail size, inches",
       ef2_plus_paths_crossing_count: "Count of EF2+ centerlines that touch the cell",
       ef2_plus_crossing_rate_per_yr: "Historical EF2+ centerline crossings per year",
-      centerline_touch_probability: "Chance a historical EF2+ centerline touches the cell",
+      centerline_touch_probability: "Chance a historical EF2+ centerline touches the cell, %",
       years_per_historical_centerline_crossing: "Years per historical EF2+ centerline crossing",
       ef2_plus_path_km: "Copied EF2+ centerline length inside the cell, kilometres",
       pga_10pct_50yr_site_class_bc_g: "Peak ground acceleration, 10% in 50 years, site class BC, g",
@@ -88,6 +89,10 @@
       fuel_model_name: "Scott and Burgan short name for the fuel-model code",
       slope_deg: "Slope in degrees",
       slope_in_domain: "True when the slope value is finite",
+      whp_mean: "Mean 30 m Wildfire Hazard Potential index in the cell",
+      whp_pixel_count: "Valid 30 m Wildfire Hazard Potential pixels in the cell",
+      burn_probability_mean: "Mean annual wildfire burn probability in the cell, %",
+      burn_probability_pixel_count: "Valid 30 m burn-probability pixels in the cell",
       name: "Fire station or headquarters name",
       department: "Fire department name",
       fdid: "USFA fire department identifier",
@@ -98,6 +103,38 @@
       geocode: "Geocode precision: exact or approximate",
       h3_index_res7: "Resolution-7 parent of the station cell"
     };
+
+    // Stored as fractions from 0 to 1. Shown as percentages.
+    var PERCENT_FIELDS = {
+      burn_probability_mean: true,
+      blended_estimate_p_report_ge_1in: true,
+      blended_estimate_p_report_ge_2in: true,
+      centerline_touch_probability: true,
+      sfha_fraction: true
+    };
+
+    function formatPercent(n) {
+      var pct = n * 100;
+      if (pct === 0) return "0%";
+      var text;
+      text = pct.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+      if (Number(text) === 0) text = pct.toPrecision(3);
+      return text + "%";
+    }
+
+    function setValue(cell, key, raw) {
+      if (raw === null || raw === undefined) {
+        cell.textContent = "null";
+        return;
+      }
+      var n = typeof raw === "bigint" ? Number(raw) : raw;
+      if (PERCENT_FIELDS[key] && typeof n === "number" && isFinite(n)) {
+        cell.textContent = formatPercent(n);
+        cell.title = "Stored fraction: " + String(raw);
+        return;
+      }
+      cell.textContent = String(raw);
+    }
 
     function plain(name) {
       if (LABELS[name]) return LABELS[name];
@@ -136,7 +173,7 @@
         var name = document.createElement("td");
         var value = document.createElement("td");
         name.textContent = plain(key);
-        value.textContent = row[key] === null || row[key] === undefined ? "null" : String(row[key]);
+        setValue(value, key, row[key]);
         tr.appendChild(name);
         tr.appendChild(value);
         table.appendChild(tr);
@@ -190,7 +227,7 @@
           var name = document.createElement("td");
           var value = document.createElement("td");
           name.textContent = plain(key);
-          value.textContent = row[key] === null || row[key] === undefined ? "null" : String(row[key]);
+          setValue(value, key, row[key]);
           tr.appendChild(name);
           tr.appendChild(value);
           table.appendChild(tr);
