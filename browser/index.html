@@ -19,14 +19,14 @@
 </head>
 <body>
   <h1>Open hazard measurements</h1>
-  <p class="edition">Edition v1.0.5. Probability and share values are shown as percentages.</p>
+  <p class="edition">Edition v1.0.6. Probability and share values are shown as percentages.</p>
   <p id="status">Open hazard cell lookup. The map libraries have not loaded yet. If this sentence stays here, this page was opened as a file and the browser blocked the CDN modules. Serve this folder over http, or use tools/lookup.py.</p>
   <noscript><p>JavaScript is off, so the map libraries cannot load. Use tools/lookup.py.</p></noscript>
   <label>Latitude <input id="lat" type="number" step="any" value="25.7617"></label>
   <label>Longitude <input id="lon" type="number" step="any" value="-80.1918"></label>
   <label>Layer
     <select id="layer">
-      <option value="h3_hurricane_open_v1_level7.parquet" data-res="7">Hurricane wind, resolution 7</option>
+      <option value="h3_hurricane_open_v1_level7.parquet" data-res="7">Hurricane wind (v2: mph, 3s gusts, probabilities, 21 jurisdictions), resolution 7</option>
       <option value="h3_hail_open_v1_level7.parquet" data-res="7">Hail, resolution 7</option>
       <option value="h3_tornado_open_v1_level7.parquet" data-res="7">Tornado, resolution 7</option>
       <option value="h3_earthquake_open_v1_level8.parquet" data-res="8">Earthquake, resolution 8</option>
@@ -57,14 +57,53 @@
       source_vintage: "Source vintage sentence",
       model_version: "Model version",
       quantity_id: "What this layer measures",
-      wind_10yr_sustained_kt: "10-year sustained wind, knots",
-      wind_20yr_sustained_kt: "20-year sustained wind, knots",
-      wind_50yr_sustained_kt: "50-year sustained wind, knots",
-      wind_100yr_sustained_kt: "100-year sustained wind, knots",
-      wind_250yr_sustained_kt: "250-year sustained wind, knots",
-      wind_500yr_sustained_kt: "500-year sustained wind, knots",
-      n_storms_sampled: "Storms sampled for this cell",
-      wind_withheld_reason: "Why a sustained wind is null",
+      dist_coast_km: "Distance to NOAA CUSP open-ocean shoreline, km",
+      wind_exposure_class: "WMO TD-1555 wind exposure class (open_water, coastal, inland)",
+      gust_factor_3s_1min: "WMO TD-1555 3-second gust to 1-minute sustained multiplier",
+      wind_1in10_gust_mph: "10-year peak 3-second gust, mph",
+      wind_1in20_gust_mph: "20-year peak 3-second gust, mph",
+      wind_1in50_gust_mph: "50-year peak 3-second gust, mph",
+      wind_1in100_gust_mph: "100-year peak 3-second gust, mph",
+      wind_1in250_gust_mph: "250-year peak 3-second gust, mph",
+      wind_1in500_gust_mph: "500-year peak 3-second gust, mph",
+      wind_1in10_sustained_mph: "10-year 1-minute sustained wind, mph",
+      wind_1in20_sustained_mph: "20-year 1-minute sustained wind, mph",
+      wind_1in50_sustained_mph: "50-year 1-minute sustained wind, mph",
+      wind_1in100_sustained_mph: "100-year 1-minute sustained wind, mph",
+      wind_1in250_sustained_mph: "250-year 1-minute sustained wind, mph",
+      wind_1in500_sustained_mph: "500-year 1-minute sustained wind, mph",
+      wind_1in10_sustained_kt: "10-year 1-minute sustained wind, knots",
+      wind_1in20_sustained_kt: "20-year 1-minute sustained wind, knots",
+      wind_1in50_sustained_kt: "50-year 1-minute sustained wind, knots",
+      wind_1in100_sustained_kt: "100-year 1-minute sustained wind, knots",
+      wind_1in250_sustained_kt: "250-year 1-minute sustained wind, knots",
+      wind_1in500_sustained_kt: "500-year 1-minute sustained wind, knots",
+      p_ts_annual: "Annual Tropical Storm (>= 39 mph) exceedance probability, %",
+      p_cat1_annual: "Annual Category 1+ (>= 74 mph) exceedance probability, %",
+      p_cat2_annual: "Annual Category 2+ (>= 96 mph) exceedance probability, %",
+      p_cat3_annual: "Annual Category 3+ (>= 111 mph) exceedance probability, %",
+      p_cat4_annual: "Annual Category 4+ (>= 130 mph) exceedance probability, %",
+      p_cat5_annual: "Annual Category 5 (>= 157 mph) exceedance probability, %",
+      n_storms_ts: "Historical storms (1950-2025) reaching Tropical Storm winds",
+      n_storms_cat1: "Historical storms (1950-2025) reaching Category 1+ winds",
+      n_storms_cat2: "Historical storms (1950-2025) reaching Category 2+ winds",
+      n_storms_cat3: "Historical storms (1950-2025) reaching Category 3+ winds",
+      n_storms_cat4: "Historical storms (1950-2025) reaching Category 4+ winds",
+      n_storms_cat5: "Historical storms (1950-2025) reaching Category 5 winds",
+      peak_wind_sustained_kt: "Peak historical 1-minute sustained wind (1950-2025), knots",
+      peak_wind_sustained_mph: "Peak historical 1-minute sustained wind (1950-2025), mph",
+      peak_wind_gust_mph: "Peak historical 3-second gust (1950-2025), mph",
+      peak_storm_name: "Name of storm producing peak modeled wind",
+      peak_storm_year: "Year of storm producing peak modeled wind",
+      peak_storm_id: "HURDAT2 ID of storm producing peak modeled wind",
+      rp_fit_method: "Return-period fitting method",
+      rp_confidence: "Return-period confidence tier (high, medium, low, none)",
+      rp_shrinkage_weight: "Empirical-Bayes regional pooling weight",
+      rp_quality_flag: "Return-period quality flag",
+      record_start_year: "Historical record start year",
+      record_end_year: "Historical record end year",
+      record_years: "Historical record length, years",
+      wind_withheld_reason: "Why a wind value is null",
       sfha_fraction: "Share of the cell inside a loaded special flood hazard area polygon, %",
       sfha_reason: "Why the flood share is null",
       blended_estimate_p_report_ge_1in: "Blended estimate of a hail report at or above 1 inch, %",
@@ -110,7 +149,13 @@
       blended_estimate_p_report_ge_1in: true,
       blended_estimate_p_report_ge_2in: true,
       centerline_touch_probability: true,
-      sfha_fraction: true
+      sfha_fraction: true,
+      p_ts_annual: true,
+      p_cat1_annual: true,
+      p_cat2_annual: true,
+      p_cat3_annual: true,
+      p_cat4_annual: true,
+      p_cat5_annual: true
     };
 
     function formatPercent(n) {

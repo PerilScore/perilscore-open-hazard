@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: dataset
 title: "Open hazard measurements"
-version: "1.0.5"
+version: "1.0.6"
 license: CC-BY-4.0
 authors:
   # Organization. Not a personal name.

@@ -616,5 +616,7 @@
   },
   "state_boundary": "If the centroid join ran, a hit is the Census 2021 cartographic county in the Census 2021 cartographic county file cb_2021_us_county_500k.zip (1:500,000), not a legal shoreline. A miss keeps the parent label. Coastal centroids often miss the simplified polygon.",
   "state_label": "Display state may be the parent resolution-7 name or a 2021 cartographic-county hit. Coverage locks use parent_state_abbrev, not the display state.",
-  "state_method_mode": "centroid_join"
+  "state_method_mode": "centroid_join",
+  "release": "open-hazard-v1.0.6",
+  "edition_date": "2026-12-17"
 }

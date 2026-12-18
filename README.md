@@ -1,14 +1,20 @@
 # Open hazard measurements
 
-Edition v1.0.5, plus the companion Ocean Shoreline & Tidal Water v1.0.0 dataset. Physical hazard measurements on H3 cells for earthquake, flood, wildfire, hurricane wind, hail, and tornado. Not a score, not a rating, and not a loss estimate. A companion list of U.S. fire stations (USFA National Fire Department Registry, geocoded, with H3 cells) is also in the data bundle.
+Edition v1.0.6, plus the companion Ocean Shoreline & Tidal Water v1.0.0 dataset. Physical hazard measurements on H3 cells for earthquake, flood, wildfire, hurricane wind, hail, and tornado. Not a score, not a rating, and not a loss estimate. A companion list of U.S. fire stations (USFA National Fire Department Registry, geocoded, with H3 cells) is also in the data bundle.
 
 The Parquet, GeoParquet, and GeoPackage data files are not in this repository.
 
 - Source repository: https://github.com/PerilScore/perilscore-open-hazard
 - Dataset: https://huggingface.co/datasets/PerilScore/open-hazard
-- Full pack (v1.0.5): https://huggingface.co/datasets/PerilScore/open-hazard/resolve/main/open-hazard-v1.0.5.zip (1,265,755,329 bytes, sha256 `40e53d7fbcdd5d75af42abfbd32358a9c513087b816db1fc57df21b7bd2f9388`; checksum file `open-hazard-v1.0.5.zip.sha256`)
-- Earlier full packs (`open-hazard-v1.0.0.zip`, `open-hazard-v1.0.1.zip`, `open-hazard-v1.0.2.zip`) stay available.
+- Full pack (v1.0.6): https://huggingface.co/datasets/PerilScore/open-hazard/resolve/main/open-hazard-v1.0.6.zip (1,272,879,180 bytes, sha256 `90974dbf2a43e2ebd5241224ceea893120759b3d5c7a2ebbcc81ef684971f76a`; checksum file `open-hazard-v1.0.6.zip.sha256`)
+- Earlier full packs (`open-hazard-v1.0.0.zip` through `open-hazard-v1.0.5.zip`) stay available.
 - Homepage: https://perilscore.com/data/
+
+## What is new in v1.0.6
+
+- Hurricane v2 (`layers/h3_hurricane_open_v1_level7.parquet`, filename retained for consumer compatibility, `model_version = hurricane_open_v2.0`): upgraded from Holland 1980 knots-only v1 (8 states, 301,209 cells) to a calibrated Willoughby, Darling & Rahn (2006) dual-exponential wind field over the 76-year 1950-2025 HURDAT2 record (North Atlantic + East/Central North Pacific) with 15-minute track steps, NOAA IBTrACS RMW, continuous NOAA CUSP coastal internal boundary layer friction, and land-mask-aware Kaplan-DeMaria inland decay.
+- Expanded Hurricane coverage to **21 jurisdictions** (19 Gulf + Atlantic states/DC + Puerto Rico + Hawaii, **389,725** H3 res-7 cells, preserving all v1.0.5 coastal-gap-fixed shoreline cells), with primary **mph** (1-min sustained + WMO TD-1555 3-second gusts) alongside **knots**, hierarchical Empirical-Bayes pooled L-moments GPD return periods (10-500 yr, 0 monotonicity violations, 0 ceiling nulls), six annual exceedance probabilities (`p_ts_annual`, `p_cat1_annual`-`p_cat5_annual`), historical threshold storm counts, peak historical winds, and peak storm attribution (`peak_storm_name`, `peak_storm_year`, `peak_storm_id`).
+- Documentation & browser: fixed `DATA_DICTIONARY.md` so the four USFS wildfire columns appear under Wildfire (not Earthquake), documented all Hurricane v2 columns, and updated `browser/index.html` to Edition v1.0.6 with mph/gust labels and percentage formatting for all six hurricane annual exceedance probabilities.
 
 ## What is new in v1.0.5
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.6 (2026-12-17)
+
+Data (hurricane v2 upgrade):
+- Upgraded Hurricane (`layers/h3_hurricane_open_v1_level7.parquet`, filename retained for consumer compatibility) from Holland 1980 knots-only v1 (8 states, 301,209 cells) to **Hurricane v2** (`model_version = hurricane_open_v2.0`, 21 jurisdictions: 19 Gulf + Atlantic states/DC + PR + HI, **389,725** H3 resolution-7 cells, 305,852 exposed / 83,873 unexposed).
+- Physics & calibration: Willoughby, Darling & Rahn (2006) dual-exponential wind field, 15-minute track steps with dateline-safe longitude unwrapping for Pacific tracks, NOAA IBTrACS v04r01 observed RMW, continuous NOAA CUSP coastal internal boundary layer transition, and land-mask-aware multi-landfall Kaplan-DeMaria inland decay.
+- Outputs: primary 1-minute sustained winds in mph and kt plus WMO TD-1555 3-second gusts in mph (open_water 1.17x, coastal 1.24x, inland 1.31x), hierarchical Empirical-Bayes pooled L-moments GPD return periods (10-500 yr, 0 monotonicity violations, 0 ceiling nulls, 0 sub-34 kt artifacts), six annual exceedance probabilities (p_ts_annual, p_cat1_annual-p_cat5_annual), historical threshold storm counts, peak historical winds, and peak storm name/year/ID over the 76-year 1950-2025 HURDAT2 record.
+- Public Open-Hazard contract: `h3_index` + `h3_int`, no score columns, `null` (never `0.0`) for unexposed/sub-TS wind speeds with `wind_withheld_reason`.
+- All other six layers (earthquake, flood, wildfire, hail, tornado, fire stations) are byte-identical to v1.0.5.
+
+Documentation & tiles:
+- Fixed `DATA_DICTIONARY.md` so the four USFS wildfire columns (`whp_mean`, `whp_pixel_count`, `burn_probability_mean`, `burn_probability_pixel_count`) appear in the Wildfire table rather than Earthquake, and documented all Hurricane v2 columns.
+- Updated R2 `v1.0.6/manifest.json` attribution to `PerilScore open-hazard v1.0.6, PerilScore.com, CC BY 4.0`.
+
 ## v1.0.5 (2026-12-16)
 
 Data (all six H3 hazard layers):

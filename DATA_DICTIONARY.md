@@ -1,16 +1,8 @@
-<!-- open hazard dictionary --edition v1.0.5; do not edit -->
+<!-- open hazard dictionary --edition v1.0.2; do not edit -->
 
 # Open hazard pack v1
 
-Edition v1.0.5. Physical H3 measurements. There is no blended score, no quantile band, and no composite.
-
-## Edition v1.0.5 changes
-
-- Wildfire (added in v1.0.3/v1.0.4 tile builds, in the full Parquet bundle from v1.0.5): four columns from USDA Forest Service Wildfire Risk to Communities, 2nd edition, 2024 (RDS-2020-0016-2): `whp_mean`, `whp_pixel_count`, `burn_probability_mean`, and `burn_probability_pixel_count`. See Wildfire, resolution 8.
-- Coastal and boundary coverage (v1.0.5): H3 cells whose polygons intersect U.S. Census land (`state_method = census_cb_2021_largest_overlap`) were added to all six hazard layers, filling shoreline and island gaps along CONUS coasts. Row counts in v1.0.5: earthquake 10,296,106; flood 10,296,115; wildfire 10,296,115 (resolution 8); hail 1,476,350; tornado 1,476,350; hurricane 301,209 (resolution 7). Fire stations stay at 31,892 rows.
-- Some counts later in this dictionary describe earlier editions and are labeled that way, for example "This edition has 10,264,674 earthquake rows" and hurricane "296,606 cells" (both v1.0.2 counts). `COVERAGE.json` is unchanged from v1.0.2.
-- Probability and share columns are stored as fractions from 0 to 1 in the Parquet files (`burn_probability_mean`, `blended_estimate_p_report_ge_1in`, `blended_estimate_p_report_ge_2in`, `centerline_touch_probability`, `sfha_fraction`). The browser tool in this repository displays them as percentages.
-- Companion dataset: Ocean Shoreline & Tidal Water v1.0.0 under `shoreline-tidal/v1.0.0/` on the Hugging Face dataset. It is a set of reference layers, not H3 cells, and is described in the README and in `shoreline-tidal/v1.0.0/README.md`.
+Physical H3 measurements. There is no blended score, no quantile band, and no composite.
 
 The release bundle stores each layer under `layers/`. `RELEASE_MANIFEST.json` records the path, row count, resolution, sha256, and source vintage of each file.
 
@@ -157,40 +149,40 @@ Join on `parent_state_abbrev`. `census_cartographic_state` is the display name a
 
 Slope is derived from USGS 3DEP 1-arc-second tiles with source dates from 2013-09-11 through 2026-06-10 (1,244 tiles; filename years 2013 through 2026). The mosaic is `the USGS 3DEP 1-arc-second slope mosaic` in EPSG:4269. Each slope pixel uses per-row geodesic spacing on GRS80, not a fixed 30 m pixel. Cell centroids are WGS84. The sampler reprojects those centroids to EPSG:4269 and reads the pixel there. A slope_deg of 0 is flat ground. This edition has no null `slope_deg`, and `slope_in_domain` is true on every row. A null slope would mean the centroid is outside that mosaic or next to a DEM void, not flat terrain, and `slope_in_domain` would be false. Since v1.0.3 (and included in v1.0.5), `whp_mean`, `whp_pixel_count`, `burn_probability_mean`, and `burn_probability_pixel_count` are included from USDA Forest Service Wildfire Risk to Communities, 2nd edition (2024, RDS-2020-0016-2, 30 m).
 
-Holland 1980 parametric sustained wind in knots, copied from the Holland return-period model run, after land friction 0.85, water friction 0.88, the storm-class Holland B table from 1.10 to 2.50, and translational asymmetry 0.65. This release did not refit those knobs. Not an ASCE 7-22 3-second gust. Known-storm residuals of about 19 to 50 kt are documented in the Holland method notes and are not re-validated here. The footprint is the eight coastal states in the Holland return-period model run.
+Willoughby, Darling & Rahn (2006) parametric tropical cyclone wind field reconstructed at 15-minute track steps from NOAA HURDAT2 (1950-2025, 76 years) with NOAA IBTrACS observed RMW, continuous NOAA CUSP coastal internal boundary layer friction, and land-mask-aware Kaplan-DeMaria inland decay. Outputs 1-minute sustained winds in mph and knots plus WMO TD-1555 3-second peak gusts in mph (open_water 1.17x, coastal 1.24x, inland 1.31x), hierarchical Empirical-Bayes pooled L-moments GPD return periods (10-500 yr), six Saffir-Simpson annual exceedance probabilities (p_ts_annual through p_cat5_annual), historical threshold storm counts, and peak storm attribution. Null winds indicate no modeled tropical-storm exposure (wind_withheld_reason) or a short return period below the 34 kt tropical-storm threshold; 0.0 is never stored for wind speed.
 
-quantity_id: `holland1980_sustained_kt_not_asce_3s_gust`
+quantity_id: `willoughby2006_sustained_and_3s_gust_mph_kt`
 
 H3 resolution: 7
 
 ## Hurricane, resolution 7
 
-The six `wind_*_sustained_kt` numbers are sustained wind in knots. Null means the wind was withheld, and `wind_withheld_reason` says which case: no hurricane exposure was modelled, the 200 knot model ceiling was withheld, or the return-period winds were not increasing. This file stores no 0 knot wind.
+Hurricane v2 (`model_version = hurricane_open_v2.0`, file name kept as `h3_hurricane_open_v1_level7.parquet` for consumer compatibility) upgrades the v1 Holland 1980 knots-only layer to a calibrated Willoughby, Darling & Rahn (2006) dual-exponential wind field with 15-minute track interpolation, NOAA IBTrACS observed RMW, continuous NOAA CUSP coastal internal boundary layer friction, land-mask-aware multi-landfall Kaplan-DeMaria inland decay, and hierarchical Empirical-Bayes pooled L-moments GPD return periods over the 76-year 1950-2025 HURDAT2 record (North Atlantic + East/Central North Pacific for Hawaii).
 
-Coverage: eight states only (AL, FL, GA, LA, MS, NC, SC, TX), 296,606 cells. Other states are not rows. About 25% of these cells have null winds by design, for the three reasons above: "no hurricane exposure modelled" (all six winds null, most of the nulls), "return period winds were not increasing" (all six null), and "wind at the 200 knot model ceiling was withheld" (the 500-year wind is null on all of them and a shorter return period on a few). Counts per reason are in COVERAGE.json. "No hurricane exposure modelled" means no storm on record reached tropical-storm wind (34 kt) at that cell in this model, mostly inland and west Texas. It does not mean the cell is safe from hurricanes.
+Coverage: **21 jurisdictions** (AL, CT, DC, DE, FL, GA, HI, LA, MA, MD, ME, MS, NC, NH, NJ, NY, PR, RI, SC, TX, VA), **389,725** H3 resolution-7 cells (305,852 exposed; 83,873 unexposed inland cells with `wind_withheld_reason = "no hurricane exposure modelled"`). Return-period and peak wind columns store `null` (never `0.0`) when unexposed or when a short return period falls below the 34 kt tropical-storm threshold. Zero monotonicity violations and zero model-ceiling nulls across all 389,725 rows.
 
-Few-storm cells: 24,109 cells have `n_storms_sampled` 1 and 25,194 have 2. Their return-period winds are fit from one or two storms, and every one of them has a 10-year wind under 34 kt. Short return-period winds under 34 kt in those cells are not meaningful. Dallas `8726cb912ffffff` (n = 1) is 4.8 kt at 10 years and a flat 35.2 kt at 100, 250, and 500 years. For most uses, filter on `n_storms_sampled` >= 3 (175,148 cells). The values are not changed.
+Example row, Downtown Miami (`8744a1128ffffff`):
 
-Example row, Miami:
+| h3_index | wind_exposure_class | n_storms_ts | wind_1in100_sustained_mph | wind_1in100_gust_mph | p_cat1_annual | peak_storm_name | peak_storm_year |
+|---|---|---|---|---|---|---|---|
+| 8744a1128ffffff | coastal | 41 | 123.8 | 153.5 | 0.0759 | ANDREW | 1992 |
 
-| h3_index | n_storms_sampled | wind_100yr_sustained_kt | wind_500yr_sustained_kt | wind_withheld_reason |
-|---|---|---|---|---|
-| 8744a1128ffffff | 31 | 97.6 | 112.8 | null |
-
-Copied from the Holland return-period model run. Not upsampled.
-
-| Column | Unit |
+| Column | Unit / Meaning |
 |---|---|
-| `wind_10yr_sustained_kt` … `wind_500yr_sustained_kt` | Return-period sustained wind, knots (10, 20, 50, 100, 250, and 500 years) |
-| `wind_withheld_reason` | Plain reason when a sustained wind is null, or null when every sustained wind is published |
-| `n_storms_sampled` | Storms in that artifact for which the cell saw tropical-storm wind or greater (`storm_exposure_count`) |
-| `state_abbrev` | Postal abbreviation of the source `state` name |
-
-Gust convention: these are Holland 1980 parametric sustained winds in knots after that model's land-friction surface reduction. They are not ASCE 7-22 3-second gusts.
-
-The climate-delta placeholder and the surge proxy are not copied.
-
-Null sustained winds with `n_storms_sampled` 0 mean no hurricane exposure was modelled. This file does not store a 0 knot wind at any sample count. Null with `wind_withheld_reason` "wind at the 200 knot model ceiling was withheld" means that return period was withheld. When the remaining winds are not non-decreasing, every sustained wind is null and `wind_withheld_reason` is "return period winds were not increasing".
+| `dist_coast_km` | Great-circle distance from cell centroid to NOAA CUSP open-ocean shoreline, km |
+| `wind_exposure_class` | WMO TD-1555 surface exposure class (`open_water`, `coastal` <= 15 km, `inland` > 15 km) |
+| `gust_factor_3s_1min` | WMO TD-1555 3-second gust to 1-minute sustained multiplier (1.17 open_water, 1.24 coastal, 1.31 inland) |
+| `wind_1in{10,20,50,100,250,500}_gust_mph` | Return-period peak 3-second gust wind speed, mph (`null` if unexposed or below 34 kt TS threshold) |
+| `wind_1in{10,20,50,100,250,500}_sustained_mph` | Return-period 1-minute sustained wind speed, mph (`null` if unexposed or below 34 kt TS threshold) |
+| `wind_1in{10,20,50,100,250,500}_sustained_kt` | Return-period 1-minute sustained wind speed, knots (`null` if unexposed or below 34 kt TS threshold) |
+| `p_ts_annual`, `p_cat1_annual` ... `p_cat5_annual` | Annual exceedance probability in [0.0, 1.0] for Tropical Storm (>= 34 kt) and Saffir-Simpson Categories 1-5 (`null` if unexposed; multiply by 100 for %) |
+| `n_storms_ts`, `n_storms_cat1` ... `n_storms_cat5` | Count of historical 1950-2025 storms reaching each threshold at the cell |
+| `peak_wind_sustained_kt`, `peak_wind_sustained_mph`, `peak_wind_gust_mph` | Peak modeled historical wind at the cell across 1950-2025 (`null` if unexposed) |
+| `peak_storm_name`, `peak_storm_year`, `peak_storm_id` | Name, year, and HURDAT2 ID of the storm producing the cell peak modeled wind |
+| `rp_fit_method`, `rp_confidence`, `rp_shrinkage_weight`, `rp_quality_flag` | Hierarchical pooled L-moments GPD fit diagnostics (`high` / `medium` / `low` / `none`) |
+| `wind_withheld_reason` | "no hurricane exposure modelled" for unexposed inland cells; `null` when exposed |
+| `record_start_year`, `record_end_year`, `record_years` | Historical record span (1950, 2025, 76 years inclusive) |
+| `state_abbrev` | Two-letter USPS state/territory abbreviation |
 
 Annual probability of a hail report at or above 1 inch and at or above 2 inches, and a 100-year hail diameter in inches, on every CONUS resolution-7 land cell. Reports are NOAA Storm Events hail for 1996–2024 (29 years) and SPC hail reports for 2020–2024, deduplicated on local date, latitude and longitude to 0.01 degree, and size to 0.25 inch. Credibility is c = round(1 − exp(−n/20), 3) from the cell’s report count n. The first blend mixes the cell Poisson probability with a state prior using the unrounded credibility. The second blend mixes that result with 1 − exp(−SPC nearest-node daily rate) using the rounded c, on the 1 inch and 2 inch tiers only. A left-to-right monotonic pass then raises each tier to its right-hand neighbor and does not revisit, so the 1.5 inch state prior, which is not SPC-blended, can be copied into blended_estimate_p_report_ge_1in and can raise that 1-inch column above the SPC probability. blended_estimate_p_report_ge_1in and blended_estimate_p_report_ge_2in are blended estimates, not observed annual rates. A cell with no local reports is therefore not the SPC probability. hail_100yr_in is not the quantile of that probability. A null hail_100yr_in means the size was withheld, not that hail cannot occur. This edition does not record the SPC node spacing. Not an MRMS MESH sample and not a copy of the 17-state file. Alaska, Hawaii, Puerto Rico, and Virgin Islands reports are not rows.
 
