@@ -1,0 +1,32 @@
+{
+  "audit": {
+    "all_are_pennsylvania_foreshore": true,
+    "exclusion_reason": "NHD foreshore polygons on the Lake Erie shore of northwest Pennsylvania. Great Lakes water is not the open ocean and is not a connected tidal waterway. The forty-two other Pennsylvania tidal features are on the Delaware River and stay.",
+    "features_inside_great_lakes_boxes": 8,
+    "matches_erie_exclusion": true,
+    "permanent_identifiers": [
+      "130030651",
+      "130030653",
+      "130030655",
+      "130030657",
+      "130030659",
+      "130030661",
+      "130030663",
+      "130030665"
+    ]
+  },
+  "delaware_river_pennsylvania_features_kept": 42,
+  "excluded_permanent_identifiers": [
+    "130030651",
+    "130030653",
+    "130030655",
+    "130030657",
+    "130030659",
+    "130030661",
+    "130030663",
+    "130030665"
+  ],
+  "source_left_unchanged": true,
+  "source_parquet": "/home/alex/Documents/PerilScore-H3/open_hazard/shoreline-tidal/open-hazard-shoreline-tidal-v1.0.0/tidal_water.parquet",
+  "source_sha256": "fcb9d5756cbbe34b3a3fd1b36e040e2e1e82c3834ba549b5f061463bb7741d19"
+}

@@ -1,0 +1,40 @@
+{
+  "city_samples": [
+    {
+      "name": "Oklahoma City",
+      "samples": 13,
+      "share": 0.154
+    },
+    {
+      "name": "Miami",
+      "samples": 13,
+      "share": 0.0
+    },
+    {
+      "name": "Denver",
+      "samples": 13,
+      "share": 0.0
+    },
+    {
+      "name": "Seattle",
+      "samples": 13,
+      "share": 0.0
+    },
+    {
+      "name": "Atlanta",
+      "samples": 13,
+      "share": 0.077
+    }
+  ],
+  "errors": [],
+  "full_grid": true,
+  "mean_burnable_share": 0.7580580172432477,
+  "rows": 1466386,
+  "sampling_note": "A normal hex is 13 samples. Cells with 14 or 15 samples cross an icosahedron face edge and have extra boundary vertices. The repeated closing vertex is not kept.",
+  "sampling_roles": {
+    "13": 1464755,
+    "14": 1305,
+    "15": 326
+  },
+  "status": "pass"
+}
