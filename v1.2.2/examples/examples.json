@@ -1,0 +1,51 @@
+{
+ "edition": "open-hazard-v1.2.2",
+ "examples": [
+  {
+   "name": "Seattle downtown (point)",
+   "query_kind": "point",
+   "lat": 47.6062,
+   "lon": -122.3321
+  },
+  {
+   "name": "Baltimore Inner Harbor (point)",
+   "query_kind": "point",
+   "lat": 39.2859,
+   "lon": -76.6122
+  },
+  {
+   "name": "Chicago lakefront (point)",
+   "query_kind": "point",
+   "lat": 41.8781,
+   "lon": -87.6298
+  },
+  {
+   "name": "Miami (point)",
+   "query_kind": "point",
+   "lat": 25.7617,
+   "lon": -80.1918
+  },
+  {
+   "name": "Oklahoma City (point, inland)",
+   "query_kind": "point",
+   "lat": 35.4676,
+   "lon": -97.5164
+  },
+  {
+   "name": "Erie PA lakefront (point, Lake Erie exclusion)",
+   "query_kind": "point",
+   "lat": 42.1292,
+   "lon": -80.0851
+  },
+  {
+   "name": "Baltimore square footprint",
+   "query_kind": "footprint",
+   "geojson": "baltimore_footprint.geojson"
+  },
+  {
+   "name": "Miami Beach square footprint",
+   "query_kind": "footprint",
+   "geojson": "miami_beach_footprint.geojson"
+  }
+ ]
+}

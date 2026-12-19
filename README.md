@@ -10,6 +10,10 @@ The Parquet, GeoParquet, and GeoPackage data files are not in this repository.
 - Earlier full packs (`open-hazard-v1.0.0.zip` through `open-hazard-v1.0.5.zip`) stay available.
 - Homepage: https://perilscore.com/data/
 
+## Expansion edition v1.2.2
+
+open-hazard v1.2.2 is published beside v1.2.1 and carries the cleaned v1.2.1 packaging. Its one data change: the hurricane layer `base-v1.0.6/layers/h3_hurricane_open_v1_level7.parquet` is replaced by the open-hazard v1.0.7 hurricane file (sha256 `c7fe3bdea179a9df7bceaff39e8334767e8b37e933b7037d3188abca19256dd9`), in which `p_ts_annual` through `p_cat5_annual` are exact modeled Poisson-GPD annual exceedance probabilities consistent with the 10-500 yr return-period wind curves instead of empirical 76-year annual probabilities. `n_storms_*` remain historical counts. Docs, the query tool, examples, and checksums are in [`v1.2.2/`](v1.2.2/README.md). The data files are on Hugging Face under [`v1.2.2/`](https://huggingface.co/datasets/PerilScore/open-hazard/tree/main/v1.2.2); the full pack is `v1.2.2/open-hazard-v1.2.2.zip` (5,154,953,883 bytes, sha256 `6e0ebd6010b03ebdcfe49ed4eebe8be7d8f6eeeaf11af8187d6ace4333e5e497`). v1.2.1 and v1.2.0 stay available and are unchanged.
+
 ## Expansion edition v1.2.1
 
 open-hazard v1.2.1 adds thunderstorm wind, non-convective wind, coastal and tidal water distance queries, storm surge and FEMA coastal flood centroid measurements, freeze climatology, and transparency additions for hail, tornado, wildfire, hurricane, and flood. It sits beside v1.0.6 and does not replace it. v1.2.1 carries the same physical measurement layers as v1.2.0 and ships only the shared pipeline utilities those products use, without internal scoring or underwriting files. Docs, the query tool, examples, and checksums are in [`v1.2.1/`](v1.2.1/README.md). The data files are on Hugging Face under [`v1.2.1/`](https://huggingface.co/datasets/PerilScore/open-hazard/tree/main/v1.2.1).

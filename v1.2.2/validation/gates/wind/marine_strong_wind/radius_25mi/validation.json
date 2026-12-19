@@ -1,0 +1,17 @@
+{
+  "annual_rows": 48341,
+  "cells": 1466386,
+  "cells_with_events": 30870,
+  "errors": [],
+  "max_days_ge_50kt": 0,
+  "max_days_ge_65kt": 0,
+  "stats": {
+    "dropped_bad_date": 0,
+    "dropped_magnitude_missing": 0,
+    "dropped_unlocated": 0,
+    "family_rows_baseline": 160,
+    "usable_events_hitting_max_radius": 150,
+    "usable_located": 160
+  },
+  "status": "pass"
+}
